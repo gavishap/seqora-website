@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Med Spa & Plastic Surgery AI Automation — Seqora AI</title>
+<meta name="description" content="Stop losing $130,000/year to missed calls. AI automation for med spas and plastic surgery clinics that captures every lead, eliminates no-shows, and runs your practice on autopilot.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;color:#1E2A3A;background:#fff;overflow-x:hidden;line-height:1.6}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+h1,h2,h3,h4,h5,h6{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;line-height:1.2;color:#1E2A3A}
+p{color:#4A5A6A;line-height:1.7}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.wordmark{display:inline-flex;align-items:center;font-family:'Nunito',sans-serif;font-weight:600;font-size:1.5rem;line-height:1;gap:0}
+.wordmark .seq{color:#2D7D8A}.wordmark .ra{color:#B83A2E}.wordmark .ai-tag{color:#2D7D8A;font-size:0.65em;margin-left:3px}
+
+/* NAV */
+#navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:16px 0;transition:all 0.3s ease;background:transparent}
+#navbar.scrolled{background:#fff;box-shadow:0 2px 20px rgba(30,42,58,0.1);padding:10px 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.nav-logo{display:flex;align-items:center;text-decoration:none;margin-left:-112px;margin-top:-6px}
+.nav-logo-img{height:120px;width:auto;transition:filter 0.3s ease;filter:drop-shadow(0 0 6px rgba(255,255,255,0.5))}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:0.88rem;color:rgba(255,255,255,0.9);transition:color 0.2s}
+.nav-links a:hover{color:#4DC9D9}
+#navbar.scrolled .nav-links a{color:#1E2A3A}
+#navbar.scrolled .nav-links a:hover{color:#2D7D8A}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:50px;padding:13px 26px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.92rem;transition:all 0.25s ease;cursor:pointer;text-decoration:none}
+.btn-primary{background:#2D7D8A;color:#fff;border:2px solid #2D7D8A}
+.btn-primary:hover{background:#1E2A3A;border-color:#1E2A3A;transform:scale(1.03)}
+.btn-cta{background:linear-gradient(135deg,#B83A2E,#d4463a);color:#fff;border:none;box-shadow:0 4px 20px rgba(184,58,46,0.4)}
+.btn-cta:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 30px rgba(184,58,46,0.5)}
+.btn-lg{padding:18px 36px;font-size:1.05rem}
+.btn-white{background:#fff;color:#2D7D8A;border:2px solid #fff}
+.btn-white:hover{background:transparent;color:#fff}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:all 0.3s}
+#navbar.scrolled .hamburger span{background:#1E2A3A}
+.nav-drawer{display:none;position:fixed;top:0;left:0;width:100%;background:#fff;z-index:999;padding:80px 24px 32px;box-shadow:0 8px 32px rgba(30,42,58,0.15);transform:translateY(-100%);transition:transform 0.35s ease}
+.nav-drawer.open{transform:translateY(0)}
+.nav-drawer-links{display:flex;flex-direction:column;gap:4px;margin-bottom:24px}
+.nav-drawer-links a{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.05rem;color:#1E2A3A;padding:12px 0;border-bottom:1px solid #E8E4DF;display:block}
+@media(max-width:1200px){
+  .nav-logo{margin-left:-40px}
+  .nav-logo-img{height:100px}
+}
+@media(max-width:768px){
+  .nav-logo{margin-left:-10px}
+  .nav-logo-img{height:90px}
+}
+@media(max-width:480px){
+  .nav-logo{margin-left:-5px}
+  .nav-logo-img{height:85px}
+}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-left{opacity:0;transform:translateX(-40px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-left.visible{opacity:1;transform:translateX(0)}
+.fade-right{opacity:0;transform:translateX(40px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-right.visible{opacity:1;transform:translateX(0)}
+.scale-in{opacity:0;transform:scale(0.9);transition:opacity 0.6s ease,transform 0.6s ease}
+.scale-in.visible{opacity:1;transform:scale(1)}
+.d1{transition-delay:0.1s}.d2{transition-delay:0.2s}.d3{transition-delay:0.3s}.d4{transition-delay:0.4s}.d5{transition-delay:0.5s}.d6{transition-delay:0.6s}
+
+/* HERO */
+#hero{min-height:100vh;background:linear-gradient(135deg,#1E2A3A 0%,#1a3d45 50%,#2D7D8A 100%);display:flex;align-items:center;padding:120px 0 80px;overflow:hidden;position:relative}
+#hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(77,201,217,0.08) 0%,transparent 60%);pointer-events:none}
+.hero-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.particle{position:absolute;width:3px;height:3px;background:rgba(77,201,217,0.4);border-radius:50%;animation:drift linear infinite}
+@keyframes drift{0%{transform:translateY(100vh) translateX(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-100px) translateX(40px);opacity:0}}
+.hero-niche-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(184,58,46,0.2);border:1px solid rgba(184,58,46,0.5);border-radius:50px;padding:7px 18px;margin-bottom:20px}
+.hero-niche-tag span{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#ff8b82}
+.hero-niche-tag::before{content:'';width:8px;height:8px;background:#B83A2E;border-radius:50%;animation:pulse 2s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(184,58,46,0.6)}50%{box-shadow:0 0 0 8px rgba(184,58,46,0)}}
+.hero-h1{font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:800;color:#fff;margin-bottom:24px;line-height:1.1}
+.hero-h1 .highlight{color:#4DC9D9;position:relative;display:inline-block}
+.hero-h1 .red{color:#ff8b82}
+.hero-sub{font-size:1.08rem;color:rgba(255,255,255,0.82);margin-bottom:40px;max-width:580px;line-height:1.75}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:52px}
+.hero-proof-row{display:flex;flex-wrap:wrap;gap:12px}
+.proof-pill{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:50px;padding:8px 16px;display:flex;align-items:center;gap:8px;backdrop-filter:blur(6px)}
+.proof-pill .pp-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:800;color:#4DC9D9}
+.proof-pill .pp-label{font-size:0.78rem;color:rgba(255,255,255,0.75);font-weight:500}
+.hero-graphic{position:relative;flex-shrink:0}
+.hero-dashboard{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:28px;width:360px;backdrop-filter:blur(10px);animation:floatY 4s ease-in-out infinite}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.dash-header{display:flex;align-items:center;gap:10px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.1)}
+.dash-dot{width:10px;height:10px;border-radius:50%}
+.dash-title{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:#fff;font-size:0.88rem}
+.dash-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.dash-stat{background:rgba(255,255,255,0.08);border-radius:10px;padding:14px}
+.dash-stat .ds-val{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.6rem;font-weight:800;color:#4DC9D9;line-height:1}
+.dash-stat .ds-lbl{font-size:0.72rem;color:rgba(255,255,255,0.6);margin-top:4px}
+.dash-stat.green .ds-val{color:#4ade80}
+.dash-stat.red-val .ds-val{color:#f87171}
+.dash-alert{background:rgba(77,201,217,0.15);border:1px solid rgba(77,201,217,0.3);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.dash-alert svg{width:16px;height:16px;flex-shrink:0;color:#4DC9D9;fill:none;stroke:currentColor;stroke-width:2}
+.dash-alert p{font-size:0.78rem;color:rgba(255,255,255,0.85);margin:0;font-weight:500}
+.hero-inner{display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center;position:relative;z-index:1}
+
+/* PAIN SECTION */
+#pain{background:#0F1923;padding:90px 0;position:relative;overflow:hidden}
+#pain::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,0.015) 0px,rgba(255,255,255,0.015) 1px,transparent 1px,transparent 60px)}
+.pain-label{display:inline-block;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#ff8b82;background:rgba(184,58,46,0.15);border:1px solid rgba(184,58,46,0.3);border-radius:50px;padding:5px 16px;margin-bottom:18px}
+.pain-h2{font-size:clamp(1.9rem,3.2vw,2.8rem);color:#fff;margin-bottom:16px}
+.pain-sub{color:rgba(255,255,255,0.65);font-size:1rem;max-width:620px;margin-bottom:56px}
+.bleeding-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:48px}
+.bleed-card{background:rgba(184,58,46,0.1);border:1px solid rgba(184,58,46,0.25);border-radius:14px;padding:24px;text-align:center;transition:all 0.3s}
+.bleed-card:hover{background:rgba(184,58,46,0.18);transform:translateY(-4px)}
+.bleed-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:2.4rem;font-weight:800;color:#ff8b82;line-height:1;margin-bottom:8px}
+.bleed-label{font-size:0.8rem;color:rgba(255,255,255,0.65);font-weight:500;line-height:1.4}
+.pain-quote{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-left:4px solid #B83A2E;border-radius:0 12px 12px 0;padding:28px 32px;max-width:780px;margin:0 auto}
+.pain-quote p{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.15rem;font-weight:700;color:#fff;font-style:italic;margin:0;line-height:1.6}
+
+/* DREAM SECTION */
+#dream{background:#fff;padding:90px 0}
+.dream-intro{max-width:700px;margin:0 auto 56px;text-align:center}
+.section-label{display:inline-block;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#2D7D8A;background:#F0EDE8;border:1.5px solid rgba(45,125,138,0.3);border-radius:50px;padding:5px 16px;margin-bottom:16px}
+.dream-intro h2{font-size:clamp(1.9rem,3.2vw,2.8rem);margin-bottom:16px}
+.dream-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.dream-card{background:#fff;border:1px solid #E8E4DF;border-top:3px solid #2D7D8A;border-radius:14px;padding:28px;transition:all 0.35s;position:relative;overflow:hidden}
+.dream-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(45,125,138,0.03),transparent);opacity:0;transition:opacity 0.3s}
+.dream-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(30,42,58,0.14)}
+.dream-card:hover::after{opacity:1}
+.dream-icon{width:48px;height:48px;background:linear-gradient(135deg,#2D7D8A,#1E2A3A);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.dream-icon svg{width:24px;height:24px;color:#fff;fill:none;stroke:currentColor;stroke-width:2}
+.dream-card h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+.dream-card p{font-size:0.86rem;color:#4A5A6A;margin:0;line-height:1.65}
+
+/* PRICING */
+#pricing{background:#F7F5F2;padding:90px 0}
+.pricing-intro{max-width:760px;margin:0 auto 16px;text-align:center}
+.pricing-intro h2{font-size:clamp(1.9rem,3.2vw,2.8rem);margin-bottom:16px}
+.pricing-note{text-align:center;max-width:660px;margin:0 auto 56px}
+.pricing-note p{font-size:0.9rem;color:#4A5A6A;background:#fff;border:1px solid #E8E4DF;border-radius:50px;padding:10px 20px;display:inline-block}
+.package-tabs{display:flex;gap:8px;justify-content:center;margin-bottom:48px;flex-wrap:wrap}
+.pkg-tab{padding:10px 22px;border-radius:50px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.85rem;cursor:pointer;transition:all 0.25s;border:2px solid #E8E4DF;background:#fff;color:#4A5A6A}
+.pkg-tab.active{background:#1E2A3A;color:#fff;border-color:#1E2A3A}
+.pkg-tab:hover:not(.active){border-color:#2D7D8A;color:#2D7D8A}
+.package-display{display:none}
+.package-display.active{display:block}
+.pkg-card{background:#fff;border:1px solid #E8E4DF;border-radius:20px;overflow:hidden;box-shadow:0 8px 40px rgba(30,42,58,0.08);position:relative}
+.pkg-card.featured{border:2px solid #2D7D8A;box-shadow:0 12px 56px rgba(45,125,138,0.2)}
+.pkg-banner{background:linear-gradient(135deg,#2D7D8A,#1E2A3A);padding:5px 0;text-align:center}
+.pkg-banner span{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#4DC9D9}
+.pkg-header{background:linear-gradient(135deg,#1E2A3A 0%,#2D7D8A 100%);padding:40px 44px}
+.pkg-tier-badge{display:inline-block;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:50px;padding:5px 14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.85);margin-bottom:16px}
+.pkg-header h2{font-size:clamp(1.6rem,2.5vw,2.1rem);color:#fff;margin-bottom:10px}
+.pkg-tagline{color:rgba(255,255,255,0.75);font-size:0.95rem;margin-bottom:28px}
+.pkg-price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.pkg-price{font-family:'Plus Jakarta Sans',sans-serif;font-size:3.2rem;font-weight:800;color:#fff;line-height:1}
+.pkg-price-detail{color:rgba(255,255,255,0.7);font-size:0.88rem}
+.pkg-pif{background:rgba(77,201,217,0.2);border:1px solid rgba(77,201,217,0.4);border-radius:8px;padding:8px 16px;display:inline-flex;align-items:center;gap:8px;margin-top:10px}
+.pkg-pif span{font-size:0.82rem;color:#4DC9D9;font-weight:600}
+.pkg-pif strong{color:#fff;font-size:0.88rem}
+.pkg-body{padding:40px 44px}
+.pkg-section-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#8A9BA8;margin-bottom:16px}
+.feature-list{display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
+.feature-item{display:flex;align-items:flex-start;gap:12px}
+.feature-check{width:22px;height:22px;background:linear-gradient(135deg,#2D7D8A,#1E2A3A);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.feature-check svg{width:12px;height:12px;color:#fff;fill:none;stroke:currentColor;stroke-width:3}
+.feature-text{font-size:0.9rem;color:#1E2A3A;font-weight:500;line-height:1.5}
+.feature-text span{color:#4A5A6A;font-weight:400}
+
+/* BONUS STACK */
+.bonus-section{background:#F7F5F2;border-radius:14px;padding:28px;margin-bottom:32px}
+.bonus-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:gap}
+.bonus-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:800;color:#1E2A3A}
+.bonus-total{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.88rem;font-weight:700;color:#2D7D8A}
+.bonus-list{display:flex;flex-direction:column;gap:10px}
+.bonus-item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #E8E4DF;border-radius:10px;padding:12px 16px}
+.bonus-item-left{display:flex;align-items:center;gap:10px}
+.bonus-gift{font-size:1.1rem}
+.bonus-name{font-size:0.85rem;color:#1E2A3A;font-weight:600;line-height:1.3}
+.bonus-val{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.88rem;font-weight:800;color:#2D7D8A;white-space:nowrap;flex-shrink:0}
+
+/* GUARANTEE */
+.guarantee-section{background:linear-gradient(135deg,#1E2A3A,#2D7D8A);border-radius:14px;padding:28px;margin-bottom:32px;position:relative;overflow:hidden}
+.guarantee-section::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border:2px solid rgba(77,201,217,0.2);border-radius:50%}
+.guarantee-section::after{content:'';position:absolute;top:-10px;right:-10px;width:80px;height:80px;border:2px solid rgba(77,201,217,0.15);border-radius:50%}
+.guar-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(77,201,217,0.2);border:1px solid rgba(77,201,217,0.4);border-radius:50px;padding:5px 14px;margin-bottom:14px}
+.guar-badge svg{width:14px;height:14px;color:#4DC9D9;fill:none;stroke:currentColor;stroke-width:2.5}
+.guar-badge span{font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#4DC9D9;font-family:'Plus Jakarta Sans',sans-serif}
+.guarantee-section h3{font-size:1.15rem;color:#fff;margin-bottom:10px}
+.guarantee-section p{font-size:0.88rem;color:rgba(255,255,255,0.8);margin:0;line-height:1.65}
+
+/* ROI BOX */
+.roi-box{border:2px solid #E8E4DF;border-radius:14px;padding:28px;margin-bottom:36px}
+.roi-box h4{font-size:1rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.roi-box h4::before{content:'📊';font-size:1.1rem}
+.roi-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.roi-stat{text-align:center;padding:16px 8px;background:#F7F5F2;border-radius:10px}
+.roi-stat .rv{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.6rem;font-weight:800;color:#2D7D8A;line-height:1;margin-bottom:4px}
+.roi-stat .rl{font-size:0.75rem;color:#4A5A6A;font-weight:500}
+
+/* SCARCITY */
+.scarcity-bar{background:linear-gradient(135deg,#B83A2E,#8a2218);border-radius:12px;padding:20px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.scarcity-bar svg{flex-shrink:0;width:24px;height:24px;color:#ffd580;fill:none;stroke:currentColor;stroke-width:2}
+.scarcity-text strong{display:block;font-family:'Plus Jakarta Sans',sans-serif;color:#fff;font-size:0.98rem;margin-bottom:2px}
+.scarcity-text p{color:rgba(255,255,255,0.82);font-size:0.84rem;margin:0}
+.scarcity-spots{display:flex;align-items:center;gap:6px}
+.spot-dot{width:12px;height:12px;border-radius:50%}
+.spot-taken{background:#ff8b82}
+.spot-open{background:rgba(255,255,255,0.3)}
+.pkg-cta-section{text-align:center;padding-top:8px}
+.pkg-cta-section .btn{width:100%;justify-content:center;max-width:420px;font-size:1rem;padding:18px 32px}
+.pkg-cta-sub{font-size:0.82rem;color:#8A9BA8;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px}
+.pkg-cta-sub::before{content:'🔒';font-size:0.9rem}
+
+/* COMPARISON TABLE */
+#comparison{background:#fff;padding:90px 0}
+.comparison-intro{max-width:700px;margin:0 auto 56px;text-align:center}
+.comparison-intro h2{font-size:clamp(1.9rem,3.2vw,2.8rem);margin-bottom:16px}
+.comp-table-wrap{overflow-x:auto}
+.comp-table{width:100%;border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden;box-shadow:0 8px 40px rgba(30,42,58,0.1)}
+.comp-table th{background:#1E2A3A;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.88rem;font-weight:700;padding:18px 20px;text-align:left}
+.comp-table th:first-child{width:220px}
+.comp-table th.featured-col{background:#2D7D8A}
+.comp-table td{padding:14px 20px;font-size:0.87rem;border-bottom:1px solid #E8E4DF;vertical-align:middle}
+.comp-table tr:last-child td{border-bottom:none}
+.comp-table tr:hover td{background:#F7F5F2}
+.comp-table td:first-child{font-weight:600;color:#1E2A3A}
+.comp-table td.feat-cell{background:rgba(45,125,138,0.04)}
+.check-yes{color:#2D7D8A;font-size:1.2rem}
+.check-no{color:#E8E4DF;font-size:1.2rem}
+.tier-price-cell{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;color:#2D7D8A;font-size:1rem}
+
+/* URGENCY STRIP */
+#urgency{background:#1E2A3A;padding:56px 0}
+.urgency-inner{text-align:center}
+.urgency-inner h2{font-size:clamp(1.7rem,3vw,2.4rem);color:#fff;margin-bottom:16px}
+.urgency-inner p{color:rgba(255,255,255,0.72);max-width:600px;margin:0 auto 36px;font-size:1rem}
+.exclusivity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:800px;margin:0 auto 48px}
+.excl-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:24px;text-align:center}
+.excl-icon{font-size:2rem;margin-bottom:12px}
+.excl-card h4{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.92rem;font-weight:700;color:#fff;margin-bottom:6px}
+.excl-card p{font-size:0.82rem;color:rgba(255,255,255,0.6);margin:0;line-height:1.5}
+.territory-map-visual{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:24px 32px;max-width:600px;margin:0 auto 40px}
+.territory-map-visual p{color:rgba(255,255,255,0.7);font-size:0.9rem;text-align:center;margin:0 0 16px}
+.territory-status{display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+.ts-item{display:flex;align-items:center;gap:8px;font-size:0.82rem;color:rgba(255,255,255,0.7)}
+.ts-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+/* FAQ */
+#faq{background:#F7F5F2;padding:90px 0}
+.faq-intro{max-width:700px;margin:0 auto 56px;text-align:center}
+.faq-intro h2{font-size:clamp(1.9rem,3.2vw,2.8rem);margin-bottom:16px}
+.faq-list{max-width:820px;margin:0 auto}
+.faq-item{background:#fff;border:1px solid #E8E4DF;border-radius:12px;margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;padding:20px 24px;cursor:pointer;background:none;border:none;text-align:left;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.95rem;color:#1E2A3A;gap:16px}
+.faq-arrow{width:20px;height:20px;flex-shrink:0;transition:transform 0.3s;fill:none;stroke:#2D7D8A;stroke-width:2.5}
+.faq-q.open .faq-arrow{transform:rotate(180deg)}
+.faq-body{max-height:0;overflow:hidden;transition:max-height 0.4s ease}
+.faq-body.open{max-height:400px}
+.faq-content{padding:0 24px 20px;font-size:0.88rem;color:#4A5A6A;line-height:1.75}
+
+/* FINAL CTA */
+#final-cta{background:linear-gradient(135deg,#1E2A3A 0%,#2D7D8A 100%);padding:100px 0;position:relative;overflow:hidden}
+#final-cta::before{content:'';position:absolute;top:-50%;right:-10%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(77,201,217,0.1),transparent 70%)}
+.final-cta-inner{text-align:center;position:relative;z-index:1}
+.final-cta-inner h2{font-size:clamp(2rem,3.5vw,3rem);color:#fff;margin-bottom:20px;max-width:700px;margin-left:auto;margin-right:auto}
+.final-cta-inner p{color:rgba(255,255,255,0.78);font-size:1.05rem;max-width:580px;margin:0 auto 40px;line-height:1.75}
+.final-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.final-trust{display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+.ft-item{display:flex;align-items:center;gap:6px;font-size:0.82rem;color:rgba(255,255,255,0.65)}
+.ft-item::before{content:'✓';color:#4DC9D9;font-weight:700}
+
+/* FOOTER */
+footer{background:#0F1923;padding:40px 0}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap}
+.footer-links a{font-size:0.84rem;color:rgba(255,255,255,0.5);transition:color 0.2s}
+.footer-links a:hover{color:#4DC9D9}
+.footer-copy{font-size:0.82rem;color:rgba(255,255,255,0.4)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.hero-inner{grid-template-columns:1fr}.hero-graphic{display:none}.bleeding-grid{grid-template-columns:1fr 1fr}.dream-grid{grid-template-columns:1fr 1fr}.pkg-header,.pkg-body{padding:28px 24px}.roi-stats{grid-template-columns:1fr}.exclusivity-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}.nav-drawer{display:block}.bleeding-grid{grid-template-columns:1fr 1fr}.dream-grid{grid-template-columns:1fr}.pkg-price{font-size:2.4rem}.scarcity-bar{flex-direction:column;text-align:center}.exclusivity-grid{grid-template-columns:1fr}.comp-table th,.comp-table td{padding:12px 14px;font-size:0.82rem}}
+@media(max-width:480px){.bleeding-grid{grid-template-columns:1fr}.hero-ctas{flex-direction:column}.final-ctas{flex-direction:column;align-items:center}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="Logo Transparent Combined.png" alt="Seqora AI" class="nav-logo-img">
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="medspa.html" style="color:#4DC9D9">Med Spa</a>
+        <a href="pi-law.html">PI Law</a>
+        <a href="dental.html">Dental Implants</a>
+        <a href="index.html#contact" class="btn btn-primary" style="padding:10px 22px;font-size:0.84rem">Book a Call</a>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="nav-drawer" id="navDrawer">
+  <div class="nav-drawer-links">
+    <a href="index.html">Home</a>
+    <a href="medspa.html">Med Spa & Plastic Surgery</a>
+    <a href="pi-law.html">Personal Injury Law</a>
+    <a href="dental.html">Dental Implants</a>
+  </div>
+  <a href="index.html#contact" class="btn btn-primary" style="width:100%;justify-content:center">Book a Strategy Call</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-particles" id="particles"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-niche-tag fade-up">
+          <span>Med Spa & Plastic Surgery</span>
+        </div>
+        <h1 class="hero-h1 fade-up d1">
+          Stop Losing <span class="red">$130,000/Year</span><br>to Missed Calls &amp;<br><span class="highlight">Operational Chaos</span>
+        </h1>
+        <p class="hero-sub fade-up d2">Your practice is sitting on two untapped goldmines: leads you already paid for but never converted, and 30–63% of staff time wasted on tasks AI can automate. We unlock both — in days, not months.</p>
+        <div class="hero-ctas fade-up d3">
+          <a href="#pricing" class="btn btn-cta btn-lg">See Our Packages →</a>
+          <a href="index.html#contact" class="btn btn-white btn-lg">Book a Free Audit</a>
+        </div>
+        <div class="hero-proof-row fade-up d4">
+          <div class="proof-pill"><span class="pp-num">$6K–9K</span><span class="pp-label">Patient Lifetime Value</span></div>
+          <div class="proof-pill"><span class="pp-num">35%</span><span class="pp-label">Calls Go Unanswered</span></div>
+          <div class="proof-pill"><span class="pp-num">20%</span><span class="pp-label">No-Show Rate</span></div>
+          <div class="proof-pill"><span class="pp-num">7.7×</span><span class="pp-label">Minimum ROI Guarantee</span></div>
+        </div>
+      </div>
+      <div class="hero-graphic">
+        <div class="hero-dashboard fade-right d2">
+          <div class="dash-header">
+            <div class="dash-dot" style="background:#ff5f57"></div>
+            <div class="dash-dot" style="background:#febc2e"></div>
+            <div class="dash-dot" style="background:#28c840"></div>
+            <span class="dash-title">Seqora Practice Dashboard</span>
+          </div>
+          <div class="dash-stat-row">
+            <div class="dash-stat green">
+              <div class="ds-val">$24K</div>
+              <div class="ds-lbl">Revenue Recovered This Month</div>
+            </div>
+            <div class="dash-stat">
+              <div class="ds-val">47</div>
+              <div class="ds-lbl">Leads Auto-Nurtured</div>
+            </div>
+          </div>
+          <div class="dash-stat-row">
+            <div class="dash-stat red-val">
+              <div class="ds-val">0</div>
+              <div class="ds-lbl">Missed Calls</div>
+            </div>
+            <div class="dash-stat">
+              <div class="ds-val">4.9★</div>
+              <div class="ds-lbl">Google Review Avg</div>
+            </div>
+          </div>
+          <div class="dash-alert">
+            <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <p>NeverMiss AI just booked 3 consultations from after-hours calls</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section id="pain">
+  <div class="container">
+    <div class="pain-label fade-up">The Real Cost of Doing Nothing</div>
+    <h2 class="pain-h2 fade-up d1">Your Practice is Hemorrhaging Revenue<br>Every Single Day</h2>
+    <p class="pain-sub fade-up d2">These aren't estimates — they're validated industry numbers from practitioner forums, operator interviews, and real med spa data.</p>
+    <div class="bleeding-grid">
+      <div class="bleed-card fade-up d1">
+        <div class="bleed-num" data-count="130000" data-prefix="$" data-suffix="K+">$0</div>
+        <div class="bleed-label">Lost Per Year to Unanswered Calls &amp; Slow Lead Response</div>
+      </div>
+      <div class="bleed-card fade-up d2">
+        <div class="bleed-num" data-count="215000" data-prefix="$" data-suffix="K">$0</div>
+        <div class="bleed-label">Yearly Revenue Lost to No-Shows &amp; Cancellations</div>
+      </div>
+      <div class="bleed-card fade-up d3">
+        <div class="bleed-num" data-count="35" data-suffix="%">0%</div>
+        <div class="bleed-label">Of Calls Go Unanswered — 85% of Those Never Call Back</div>
+      </div>
+      <div class="bleed-card fade-up d4">
+        <div class="bleed-num" data-count="5" data-suffix="min">0</div>
+        <div class="bleed-label">Response Time Needed — Avg Wait Is 2 Hours 5 Minutes, Killing Conversions</div>
+      </div>
+    </div>
+    <div class="pain-quote fade-up">
+      <p>"Your front desk is drowning in consent forms, your before/after photos are across 4 staff phones violating HIPAA, your inventory tracking is 'we reorder when it feels low' — and 35% of leads who call you are booking with your competitor."</p>
+    </div>
+  </div>
+</section>
+
+<!-- DREAM -->
+<section id="dream">
+  <div class="container">
+    <div class="dream-intro">
+      <div class="section-label fade-up">The Dream Outcome</div>
+      <h2 class="fade-up d1">What Your Practice Looks Like<br>Running on Seqora</h2>
+      <p class="fade-up d2">Every call answered. Every lead nurtured. Every patient reactivated. Every form automated. Every photo tracked. Every decision backed by real-time data.</p>
+    </div>
+    <div class="dream-grid">
+      <div class="dream-card fade-up d1">
+        <div class="dream-icon"><svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></div>
+        <h3>Zero Missed Calls. Ever.</h3>
+        <p>Your AI receptionist "NeverMiss" answers every call 24/7/365 — booking consultations, answering procedure questions, routing urgent calls. After-hours. Weekends. During treatments.</p>
+      </div>
+      <div class="dream-card fade-up d2">
+        <div class="dream-icon"><svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+        <h3>Under-60-Second Lead Response</h3>
+        <p>Every web form, Facebook lead ad, Instagram DM — gets a personalized SMS response in under 60 seconds with AI lead scoring by procedure interest, budget, and timeline.</p>
+      </div>
+      <div class="dream-card fade-up d3">
+        <div class="dream-icon"><svg viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg></div>
+        <h3>Dead Leads Resurrected</h3>
+        <p>Your dormant database (typically 500–5,000+ contacts) gets personalized AI outreach via SMS, email, and voice — personalized by procedure interest, recovering revenue you already paid to acquire.</p>
+      </div>
+      <div class="dream-card fade-up d4">
+        <div class="dream-icon"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div>
+        <h3>Consent Forms on Autopilot</h3>
+        <p>Procedure-specific consent forms auto-generated, pre-populated, and digitally completed before patients arrive. Eliminates 15–20 minutes of front-desk time per patient. HIPAA-compliant archiving.</p>
+      </div>
+      <div class="dream-card fade-up d5">
+        <div class="dream-icon"><svg viewBox="0 0 24 24"><path d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+        <h3>Before/After Pipeline Automated</h3>
+        <p>Standardized photo capture → HIPAA-compliant storage → consent-verified social content → automated posting with compliance audit trail. One system spanning clinical, marketing, and compliance.</p>
+      </div>
+      <div class="dream-card fade-up d6">
+        <div class="dream-icon"><svg viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div>
+        <h3>Real-Time Financial Dashboard</h3>
+        <p>Revenue by service line, provider productivity, membership KPIs, marketing ROI by channel, and inventory value — all live. No more manual reporting. No more flying blind.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="pricing-intro">
+      <div class="section-label fade-up">Investment Packages</div>
+      <h2 class="fade-up d1">Three Levels of AI Transformation<br>for Med Spas &amp; Plastic Surgery</h2>
+      <p class="fade-up d2">Following Alex Hormozi's $100M Offers framework — every package is priced against the mathematical value of recovered revenue, with guarantees that make saying no feel irrational.</p>
+    </div>
+    <div class="pricing-note fade-up">
+      <p>⚡ <strong>Presentation note:</strong> We show our most comprehensive package first — because most practices who see the full ROI choose Tier 3. Budget-conscious? Tier 1 is where most start.</p>
+    </div>
+    <div class="package-tabs fade-up">
+      <button class="pkg-tab active" data-pkg="tier3">Tier 3 — Operating System <span style="font-size:0.75rem;opacity:0.7">$32K</span></button>
+      <button class="pkg-tab" data-pkg="tier2">Tier 2 — Command Center <span style="font-size:0.75rem;opacity:0.7">$27K</span></button>
+      <button class="pkg-tab" data-pkg="tier1">Tier 1 — Patient Pipeline <span style="font-size:0.75rem;opacity:0.7">$21K</span></button>
+    </div>
+
+    <!-- TIER 3 -->
+    <div class="package-display active" id="pkg-tier3">
+      <div class="pkg-card featured fade-up">
+        <div class="pkg-banner"><span>🏆 Full-Stack AI Transformation — Most Recommended for Growth-Focused Practices</span></div>
+        <div class="pkg-header">
+          <div class="pkg-tier-badge">Tier 3 — Flagship</div>
+          <h2>The Aesthetic Operating System</h2>
+          <p class="pkg-tagline">Patient acquisition + operations automation + AI intelligence layer. Your practice runs on Seqora.</p>
+          <div class="pkg-price-row">
+            <span class="pkg-price">$32,000</span>
+            <span class="pkg-price-detail">/ 6-month engagement ($5,333/mo)</span>
+          </div>
+          <div class="pkg-pif">
+            <span>💳 Pay-in-Full Discount:</span>
+            <strong>$28,800 (save $3,200)</strong>
+          </div>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-section-title">Everything Included</div>
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>All Tier 1 &amp; Tier 2 Systems</strong> <span>— Complete patient acquisition + full operations automation stack</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Patient Intelligence RAG System</strong> <span>— Query any patient's full history in natural language. "What fillers has this patient had in 2 years?" — answered in seconds</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>AI Competitive Intelligence Agent</strong> <span>— Monthly auto-briefing: competitor pricing, services, reviews, social activity in your radius</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>AI Social Media Campaign Engine</strong> <span>— Takes your approved before/after photos &amp; testimonials → creates &amp; schedules posts across Instagram, Facebook, TikTok with HIPAA consent verification</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Quarterly AI Strategy Briefing</strong> <span>— AI-generated report analyzing revenue patterns, patient trends, competitive positioning with specific strategic recommendations</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Custom Analytics Agent</strong> <span>— "What was revenue per provider last month?" "Which procedure has highest no-show rate?" Answered in plain language, instantly</span></div>
+            </div>
+          </div>
+
+          <div class="bonus-section">
+            <div class="bonus-header">
+              <div class="bonus-title">🎁 Complete Bonus Stack</div>
+              <div class="bonus-total">Total Value: $9,491</div>
+            </div>
+            <div class="bonus-list">
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">💰</span><span class="bonus-name">$50K Database Audit — Every recoverable lead &amp; patient with dollar value</span></div><span class="bonus-val">$2,500</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">📋</span><span class="bonus-name">Consultation Conversion Toolkit — Pre-consult sequences, financing flows</span></div><span class="bonus-val">$1,997</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">🔒</span><span class="bonus-name">HIPAA Shield Compliance Check — Full audit + remediation checklist</span></div><span class="bonus-val">$997</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">📅</span><span class="bonus-name">Seasonal Campaign Calendar — 12-month promo calendar with templates</span></div><span class="bonus-val">$497</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">📊</span><span class="bonus-name">Inventory Waste Recovery Report — Projected savings on injectable waste</span></div><span class="bonus-val">$1,500</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">⏱️</span><span class="bonus-name">Staff Time Liberation Audit — FTE savings calculation</span></div><span class="bonus-val">$2,000</span></div>
+              <div class="bonus-item" style="border-color:#2D7D8A;background:rgba(45,125,138,0.06)"><div class="bonus-item-left"><span class="bonus-gift">🎯</span><span class="bonus-name"><strong>AI Brand Voice Training</strong> — Custom AI model trained on your brand voice</span></div><span class="bonus-val">$3,000</span></div>
+              <div class="bonus-item" style="border-color:#2D7D8A;background:rgba(45,125,138,0.06)"><div class="bonus-item-left"><span class="bonus-gift">🗺️</span><span class="bonus-name"><strong>Annual Roadmap Session</strong> — Strategic planning for next 12 months</span></div><span class="bonus-val">$2,500</span></div>
+            </div>
+          </div>
+
+          <div class="guarantee-section">
+            <div class="guar-badge"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>Triple Guarantee</span></div>
+            <h3>30-Patient Promise + Overhead Reduction + Competitive Edge Guarantee</h3>
+            <p>30 additional booked consultations in 90 days OR we work free until delivered. 25 staff-hours saved per week in 90 days OR we keep optimizing. Google review rating and volume improved in 90 days OR social proof systems extended at no charge for another 90 days. Plus: full refund within 30 days if you don't see measurable improvement.</p>
+          </div>
+
+          <div class="roi-box">
+            <h4>Conservative 6-Month ROI Calculation</h4>
+            <div class="roi-stats">
+              <div class="roi-stat"><div class="rv">$162K+</div><div class="rl">Recovered Revenue (lead &amp; call capture)</div></div>
+              <div class="roi-stat"><div class="rv">$73K+</div><div class="rl">Saved (inventory, billing, staff time)</div></div>
+              <div class="roi-stat"><div class="rv" style="color:#B83A2E">6–12×</div><div class="rl">Total ROI vs. $32K Investment</div></div>
+            </div>
+          </div>
+
+          <div class="scarcity-bar">
+            <svg viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            <div class="scarcity-text">
+              <strong>Absolute Exclusivity — Only 1 Operating System Client Per 25-Mile Radius</strong>
+              <p>Maximum 2 new clients accepted per month. Full-stack integration demands dedicated engineering.</p>
+            </div>
+            <div class="scarcity-spots">
+              <div class="spot-dot spot-taken" title="Taken"></div>
+              <div class="spot-dot spot-open" title="Open"></div>
+            </div>
+          </div>
+
+          <div class="scarcity-bar" style="background:linear-gradient(135deg,#2D7D8A,#1E2A3A)">
+            <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div class="scarcity-text">
+              <strong>Charter Pricing — Available During Initial Rollout Only</strong>
+              <p>Price projected to increase to $38,000–$42,000 as case studies mature. Lock in now.</p>
+            </div>
+          </div>
+
+          <div class="pkg-cta-section">
+            <a href="index.html#contact" class="btn btn-cta btn-lg">Claim Your Territory — Book a Strategy Call →</a>
+            <p class="pkg-cta-sub">30-day money-back guarantee. No contracts after 6 months. Geographic exclusivity locked at signing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIER 2 -->
+    <div class="package-display" id="pkg-tier2">
+      <div class="pkg-card fade-up">
+        <div class="pkg-header">
+          <div class="pkg-tier-badge">Tier 2 — Most Popular</div>
+          <h2>The Aesthetic Command Center</h2>
+          <p class="pkg-tagline">Full patient acquisition + operations automation. Eliminate back-office chaos and replace 1.5–2 FTE positions.</p>
+          <div class="pkg-price-row">
+            <span class="pkg-price">$27,000</span>
+            <span class="pkg-price-detail">/ 6-month engagement ($4,500/mo)</span>
+          </div>
+          <div class="pkg-pif">
+            <span>💳 Pay-in-Full Discount:</span>
+            <strong>$24,300 (save $2,700)</strong>
+          </div>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-section-title">Everything Included (Tier 1 + Operations Layer)</div>
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>All 8 Tier 1 Systems</strong> <span>— NeverMiss AI, Speed-to-Lead Engine, Dead Lead Resurrection, No-Show Annihilator, 5-Star Review Engine, and more</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>AI Consent &amp; Intake Automation</strong> <span>— Auto-generated procedure-specific forms, pre-populated patient data, digital completion before arrival, HIPAA archiving. Saves 15–20 min per patient.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Before/After Photo Pipeline</strong> <span>— Standardized capture → HIPAA storage → consent-verified social content → automated posting. Spans clinical, marketing, and compliance.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Smart Inventory Management</strong> <span>— Real-time injectable tracking, automatic deduction at charting, expiration alerts, demand forecasting, automated reorder. Prevents 30% waste rate.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Membership Autopilot</strong> <span>— Automated recurring billing, benefit tracking, tier advancement, renewal reminders, churn prediction, usage-based upsell recommendations.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Insurance Pre-Auth Engine</strong> <span>— AI-compiled clinical documentation, medical necessity narratives, form submission, and follow-up tracking for reconstructive procedures.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Unified Financial Dashboard</strong> <span>— Real-time revenue by service line, provider productivity, membership KPIs, marketing ROI by channel, and inventory value.</span></div>
+            </div>
+          </div>
+
+          <div class="bonus-section">
+            <div class="bonus-header">
+              <div class="bonus-title">🎁 Bonus Stack</div>
+              <div class="bonus-total">Total Value: $7,991</div>
+            </div>
+            <div class="bonus-list">
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">💰</span><span class="bonus-name">$50K Database Audit</span></div><span class="bonus-val">$2,500</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">📋</span><span class="bonus-name">Consultation Conversion Toolkit</span></div><span class="bonus-val">$1,997</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">🔒</span><span class="bonus-name">HIPAA Shield Compliance Check</span></div><span class="bonus-val">$997</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">📅</span><span class="bonus-name">Seasonal Campaign Calendar</span></div><span class="bonus-val">$497</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">📊</span><span class="bonus-name">Inventory Waste Recovery Report — Identify waste, expiration risk &amp; optimal reorder</span></div><span class="bonus-val">$1,500</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">⏱️</span><span class="bonus-name">Staff Time Liberation Audit — FTE savings calculation</span></div><span class="bonus-val">$2,000</span></div>
+            </div>
+          </div>
+
+          <div class="guarantee-section">
+            <div class="guar-badge"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>Dual Guarantee</span></div>
+            <h3>30-Patient Promise + Overhead Reduction Guarantee</h3>
+            <p>30 additional booked consultations within 90 days OR we work free until delivered. Our operational systems must save your practice at least 25 staff-hours per week within 90 days (documented before/after) OR we continue optimizing at no charge. Full 30-day refund if no measurable improvement.</p>
+          </div>
+
+          <div class="roi-box">
+            <h4>Conservative 6-Month ROI Calculation</h4>
+            <div class="roi-stats">
+              <div class="roi-stat"><div class="rv">$162K</div><div class="rl">Revenue (lead capture)</div></div>
+              <div class="roi-stat"><div class="rv">$73K</div><div class="rl">Saved (inventory, billing, staff)</div></div>
+              <div class="roi-stat"><div class="rv" style="color:#B83A2E">4–7×</div><div class="rl">Total ROI vs. $27K</div></div>
+            </div>
+          </div>
+
+          <div class="scarcity-bar">
+            <svg viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            <div class="scarcity-text">
+              <strong>Geographic Exclusivity — 1 Med Spa Per 15-Mile Radius</strong>
+              <p>Max 3 Command Center clients per month. Priority onboarding: full setup in 14 days.</p>
+            </div>
+            <div class="scarcity-spots">
+              <div class="spot-dot spot-taken"></div>
+              <div class="spot-dot spot-taken"></div>
+              <div class="spot-dot spot-open"></div>
+            </div>
+          </div>
+
+          <div class="pkg-cta-section">
+            <a href="index.html#contact" class="btn btn-primary btn-lg" style="max-width:420px;width:100%;justify-content:center">Claim Your Territory — Book a Call →</a>
+            <p class="pkg-cta-sub">30-day money-back guarantee. Geographic exclusivity locked at signing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIER 1 -->
+    <div class="package-display" id="pkg-tier1">
+      <div class="pkg-card fade-up">
+        <div class="pkg-header">
+          <div class="pkg-tier-badge">Tier 1 — Best Starting Point</div>
+          <h2>The Aesthetic Patient Pipeline</h2>
+          <p class="pkg-tagline">90-Day Revenue Recovery System — Capture every lead, reactivate every dormant patient, eliminate no-shows.</p>
+          <div class="pkg-price-row">
+            <span class="pkg-price">$21,000</span>
+            <span class="pkg-price-detail">/ 6-month engagement ($3,500/mo)</span>
+          </div>
+          <div class="pkg-pif">
+            <span>💳 Pay-in-Full Discount:</span>
+            <strong>$18,900 (save $2,100)</strong>
+          </div>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-section-title">8 Done-For-You AI Systems</div>
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>24/7 AI Receptionist "NeverMiss"</strong> <span>— HIPAA-compliant AI phone agent. Answers every call, books consultations, routes urgent calls. After-hours, weekends, overflow.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Speed-to-Lead Engine</strong> <span>— Sub-60-second personalized SMS to every web form, Facebook lead ad, Instagram DM. AI lead scoring included.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Dead Lead Resurrection Campaigns</strong> <span>— AI SMS, email, &amp; voice outreach to every unconverted lead (500–5,000+ contacts). Personalized by procedure interest.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Lapsed Patient Recall Sequences</strong> <span>— Automated reactivation of patients inactive 90+ days with personalized recommendations based on history &amp; seasonal relevance.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>No-Show Annihilator</strong> <span>— Multi-touchpoint reminders (7-day, 3-day, 1-day, 2-hour) via SMS + email + voice. Smart waitlist backfill for cancellations.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Post-Consultation Nurture</strong> <span>— Automated follow-up for "let me think about it" leads: education content, financing options, before/after galleries, social proof.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>5-Star Review Engine</strong> <span>— Automated review solicitation 24 hours post-treatment. Negative sentiment detection routes to internal resolution first.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>AI Website Concierge</strong> <span>— 24/7 chatbot qualifying visitors, answering procedure questions, booking consultations directly into your calendar.</span></div>
+            </div>
+          </div>
+
+          <div class="bonus-section">
+            <div class="bonus-header">
+              <div class="bonus-title">🎁 Bonus Stack</div>
+              <div class="bonus-total">Total Value: $5,991</div>
+            </div>
+            <div class="bonus-list">
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">💰</span><span class="bonus-name">$50K Database Audit — Every recoverable lead with dollar value. Delivered Week 1.</span></div><span class="bonus-val">$2,500</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">📋</span><span class="bonus-name">Consultation Conversion Toolkit — Pre-consult emails, financing flows</span></div><span class="bonus-val">$1,997</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">🔒</span><span class="bonus-name">HIPAA Shield Compliance Check — Full audit + remediation checklist</span></div><span class="bonus-val">$997</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">📅</span><span class="bonus-name">Seasonal Campaign Calendar — 12-month promo calendar with pre-built templates</span></div><span class="bonus-val">$497</span></div>
+            </div>
+          </div>
+
+          <div class="guarantee-section">
+            <div class="guar-badge"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>The 30-Patient Promise</span></div>
+            <h3>30 Additional Booked Consultations in 90 Days — Guaranteed</h3>
+            <p>If our system doesn't generate at least 30 additional booked consultations from reactivated leads, missed call recovery, and after-hours capture within 90 days, we work for free until it does. Plus: full refund within 30 days if you don't see measurable improvement. No questions asked.</p>
+          </div>
+
+          <div class="roi-box">
+            <h4>Conservative 6-Month ROI Calculation</h4>
+            <div class="roi-stats">
+              <div class="roi-stat"><div class="rv">$27K/mo</div><div class="rl">At just 3 new patients/month captured</div></div>
+              <div class="roi-stat"><div class="rv">$162K</div><div class="rl">6-month recovered patient value</div></div>
+              <div class="roi-stat"><div class="rv" style="color:#B83A2E">7.7×</div><div class="rl">ROI vs. $21K Investment</div></div>
+            </div>
+          </div>
+
+          <div class="scarcity-bar">
+            <svg viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            <div class="scarcity-text">
+              <strong>Geographic Exclusivity — 1 Med Spa Per 15-Mile Radius</strong>
+              <p>Max 5 new med spa clients per month. Fast-Action: First 2 practices this month get Instagram DM Automation Module free ($1,497 value).</p>
+            </div>
+            <div class="scarcity-spots">
+              <div class="spot-dot spot-taken"></div>
+              <div class="spot-dot spot-taken"></div>
+              <div class="spot-dot spot-taken"></div>
+              <div class="spot-dot spot-open"></div>
+              <div class="spot-dot spot-open"></div>
+            </div>
+          </div>
+
+          <div class="pkg-cta-section">
+            <a href="index.html#contact" class="btn btn-primary btn-lg" style="max-width:420px;width:100%;justify-content:center">Start Here — Book a Strategy Call →</a>
+            <p class="pkg-cta-sub">Most practices upgrade to Tier 2 within 6 months after seeing ROI</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section id="comparison">
+  <div class="container">
+    <div class="comparison-intro">
+      <div class="section-label fade-up">Side by Side</div>
+      <h2 class="fade-up d1">Compare All Three Packages</h2>
+    </div>
+    <div class="comp-table-wrap fade-up d1">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Tier 1 — Pipeline<br><span style="font-weight:400;opacity:0.75;font-size:0.82rem">$21,000</span></th>
+            <th class="featured-col">Tier 2 — Command Center<br><span style="font-weight:400;opacity:0.85;font-size:0.82rem">$27,000</span></th>
+            <th>Tier 3 — OS<br><span style="font-weight:400;opacity:0.75;font-size:0.82rem">$32,000</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>24/7 AI Receptionist</td><td><span class="check-yes">✓</span></td><td class="feat-cell"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Speed-to-Lead Engine</td><td><span class="check-yes">✓</span></td><td class="feat-cell"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Dead Lead Resurrection</td><td><span class="check-yes">✓</span></td><td class="feat-cell"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>No-Show Annihilator</td><td><span class="check-yes">✓</span></td><td class="feat-cell"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>5-Star Review Engine</td><td><span class="check-yes">✓</span></td><td class="feat-cell"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>AI Consent &amp; Intake Automation</td><td><span class="check-no">—</span></td><td class="feat-cell"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Before/After Photo Pipeline</td><td><span class="check-no">—</span></td><td class="feat-cell"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Smart Inventory Management</td><td><span class="check-no">—</span></td><td class="feat-cell"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Membership Autopilot</td><td><span class="check-no">—</span></td><td class="feat-cell"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Unified Financial Dashboard</td><td><span class="check-no">—</span></td><td class="feat-cell"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Patient Intelligence RAG System</td><td><span class="check-no">—</span></td><td class="feat-cell"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>AI Competitive Intelligence</td><td><span class="check-no">—</span></td><td class="feat-cell"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>AI Social Media Campaign Engine</td><td><span class="check-no">—</span></td><td class="feat-cell"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Quarterly AI Strategy Briefing</td><td><span class="check-no">—</span></td><td class="feat-cell"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Geographic Exclusivity</td><td>15-mile radius</td><td class="feat-cell">15-mile radius</td><td>25-mile radius</td></tr>
+          <tr><td>Monthly Client Slots</td><td>5 max</td><td class="feat-cell">3 max</td><td>2 max</td></tr>
+          <tr><td>Setup Timeline</td><td>21 days</td><td class="feat-cell">14 days priority</td><td>10 days dedicated</td></tr>
+          <tr><td>6-Month Price</td><td class="tier-price-cell">$21,000</td><td class="feat-cell tier-price-cell">$27,000</td><td class="tier-price-cell">$32,000</td></tr>
+          <tr><td>Pay-in-Full Price</td><td class="tier-price-cell">$18,900</td><td class="feat-cell tier-price-cell">$24,300</td><td class="tier-price-cell">$28,800</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCY -->
+<section id="urgency">
+  <div class="container">
+    <div class="urgency-inner">
+      <div class="section-label fade-up" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.8)">Why Act Now</div>
+      <h2 class="fade-up d1">Your Competitor Is About to<br>Lock Out Your Territory</h2>
+      <p class="fade-up d2">Geographic exclusivity means one client per radius. Whoever signs first controls the market. Every day you wait is a day your competitor could claim your area.</p>
+      <div class="exclusivity-grid fade-up d2">
+        <div class="excl-card">
+          <div class="excl-icon">🗺️</div>
+          <h4>One Client Per Territory</h4>
+          <p>Once your 15–25 mile radius is claimed, competing practices are permanently locked out of this system.</p>
+        </div>
+        <div class="excl-card">
+          <div class="excl-icon">🔢</div>
+          <h4>Hard Monthly Cap</h4>
+          <p>2–5 new clients maximum per month across all tiers. We cap intake to ensure white-glove implementation.</p>
+        </div>
+        <div class="excl-card">
+          <div class="excl-icon">📈</div>
+          <h4>Price Increases Coming</h4>
+          <p>Charter pricing available during initial rollout only. Tier 3 projects to $38K–$42K as case studies build.</p>
+        </div>
+      </div>
+      <a href="index.html#contact" class="btn btn-cta btn-lg fade-up d3">Check if Your Territory is Available →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-intro">
+      <div class="section-label fade-up">Questions &amp; Answers</div>
+      <h2 class="fade-up d1">Everything You Need to Know<br>Before You Commit</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item fade-up d1">
+        <button class="faq-q">How quickly will I see results?<svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-body"><div class="faq-content">The $50K Database Audit is delivered in Week 1, giving you a clear view of your recoverable revenue immediately. Most practices see their first reactivated patient bookings within 7–14 days of going live. The 30-Patient Promise gives you 90 days to see full results — but most hit that milestone well before then.</div></div>
+      </div>
+      <div class="faq-item fade-up d2">
+        <button class="faq-q">Does this work with my existing software (EMR, CRM, etc.)?<svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-body"><div class="faq-content">Yes. Our systems are built to integrate with common med spa platforms including Jane App, Aesthetic Record, Zenoti, Boulevard, and most major EMRs. During onboarding, our team maps your current tech stack and builds custom integrations. No rip-and-replace required.</div></div>
+      </div>
+      <div class="faq-item fade-up d3">
+        <button class="faq-q">What's the payment structure? Do I have to pay everything upfront?<svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-body"><div class="faq-content">Three options: (A) Pay-in-full with 10% discount, (B) Two payments of 50% — at signing and month 3, or (C) Six monthly installments at full price. Setup and implementation are included in all pricing. No hidden fees.</div></div>
+      </div>
+      <div class="faq-item fade-up d4">
+        <button class="faq-q">Is this HIPAA compliant?<svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-body"><div class="faq-content">Absolutely. Every system we deploy — AI phone agents, communication platforms, photo storage, patient data handling — is HIPAA-compliant with end-to-end encryption, audit trails, and BAA agreements in place. The HIPAA Shield Compliance Check (included as a bonus) audits your existing systems too.</div></div>
+      </div>
+      <div class="faq-item fade-up d5">
+        <button class="faq-q">What if I'm already on Tier 1 and want to upgrade?<svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-body"><div class="faq-content">Upgrading is seamless. Most Tier 1 clients see enough ROI within 30–60 days to justify the upgrade to Tier 2. The difference in monthly cost is typically covered by the first additional patient the system captures. Tier 2 systems layer on top of everything already running — no disruption.</div></div>
+      </div>
+      <div class="faq-item fade-up d6">
+        <button class="faq-q">What happens after 6 months?<svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-body"><div class="faq-content">After 6 months, you've proven ROI across all systems and we transition to an annual renewal. The 6-month structure is designed to build case studies and prove results before asking for long-term commitment. Most clients renew — and most who start at Tier 1 upgrade at renewal.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="final-cta">
+  <div class="container">
+    <div class="final-cta-inner">
+      <div class="section-label fade-up" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.25);color:rgba(255,255,255,0.85)">The Only Question Left</div>
+      <h2 class="fade-up d1">How Many More Patients Are You Willing to Lose Before You Start?</h2>
+      <p class="fade-up d2">Your practice has leads you already paid to acquire sitting unworked in a database. Your front desk is missing calls right now. One reactivated patient covers months of investment. And if we don't deliver, we work for free.</p>
+      <div class="final-ctas fade-up d3">
+        <a href="index.html#contact" class="btn btn-cta btn-lg">Book Your Free Strategy Call →</a>
+        <a href="#pricing" class="btn btn-white btn-lg">Review the Packages</a>
+      </div>
+      <div class="final-trust fade-up d4">
+        <span class="ft-item">30-day money-back guarantee</span>
+        <span class="ft-item">Geographic exclusivity included</span>
+        <span class="ft-item">No setup fees</span>
+        <span class="ft-item">HIPAA compliant</span>
+        <span class="ft-item">Done-for-you implementation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="index.html"><img src="assets/logo.png" alt="Seqora AI" style="height:80px;width:auto;filter:drop-shadow(0 0 6px rgba(255,255,255,0.5))"></a>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="medspa.html">Med Spa</a>
+        <a href="pi-law.html">PI Law</a>
+        <a href="dental.html">Dental</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <p class="footer-copy">© 2026 Seqora AI. All rights reserved.</p>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.07);margin-top:20px;padding-top:16px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap">
+      <a href="privacy-policy.html" style="font-size:0.8rem;color:rgba(255,255,255,0.35);transition:color 0.2s">Privacy Policy</a>
+      <a href="terms-of-service.html" style="font-size:0.8rem;color:rgba(255,255,255,0.35);transition:color 0.2s">Terms of Service</a>
+      <a href="hipaa-compliance.html" style="font-size:0.8rem;color:rgba(255,255,255,0.35);transition:color 0.2s">HIPAA Compliance</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(el => {
+    if (el.isIntersecting) { el.target.classList.add('visible'); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up,.fade-left,.fade-right,.scale-in').forEach(el => observer.observe(el));
+
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Hamburger
+const ham = document.getElementById('hamburger');
+const drawer = document.getElementById('navDrawer');
+ham.addEventListener('click', () => {
+  ham.classList.toggle('open');
+  drawer.classList.toggle('open');
+});
+
+// Package tabs
+document.querySelectorAll('.pkg-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const pkg = tab.dataset.pkg;
+    document.querySelectorAll('.pkg-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.package-display').forEach(d => d.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('pkg-' + pkg).classList.add('active');
+    // Re-trigger animations
+    document.querySelectorAll('#pkg-' + pkg + ' .fade-up').forEach(el => {
+      el.classList.remove('visible');
+      setTimeout(() => el.classList.add('visible'), 50);
+    });
+  });
+});
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const isOpen = q.classList.contains('open');
+    document.querySelectorAll('.faq-q').forEach(fq => { fq.classList.remove('open'); fq.nextElementSibling.classList.remove('open'); });
+    if (!isOpen) { q.classList.add('open'); q.nextElementSibling.classList.add('open'); }
+  });
+});
+
+// Number countup
+function countUp(el) {
+  const target = parseInt(el.dataset.count);
+  const prefix = el.dataset.prefix || '';
+  const suffix = el.dataset.suffix || '';
+  let current = 0;
+  const duration = 1800;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    if (target >= 1000) {
+      el.textContent = prefix + Math.round(current / 1000) + 'K' + (suffix === 'K+' ? '+' : '');
+    } else {
+      el.textContent = prefix + Math.round(current) + suffix;
+    }
+    if (current >= target) clearInterval(timer);
+  }, 16);
+}
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(el => {
+    if (el.isIntersecting && el.target.dataset.count && !el.target.dataset.counted) {
+      el.target.dataset.counted = '1';
+      countUp(el.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
+
+// Particles
+const container = document.getElementById('particles');
+for (let i = 0; i < 20; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random() * 100 + '%';
+  p.style.animationDuration = (8 + Math.random() * 12) + 's';
+  p.style.animationDelay = (Math.random() * 10) + 's';
+  p.style.opacity = (0.2 + Math.random() * 0.5);
+  container.appendChild(p);
+}
+
+// Trigger visible for elements already in view on load
+setTimeout(() => {
+  document.querySelectorAll('.fade-up,.fade-left,.fade-right,.scale-in').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight) el.classList.add('visible');
+  });
+}, 100);
+</script>
+</body>
+</html>

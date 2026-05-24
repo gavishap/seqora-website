@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIPAA Compliance — Seqora AI</title>
+<meta name="description" content="Seqora AI HIPAA Compliance. Learn about our healthcare data protection standards and compliance framework.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;color:#1E2A3A;background:#fff;overflow-x:hidden;line-height:1.6}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+h1,h2,h3,h4,h5,h6{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;line-height:1.2;color:#1E2A3A}
+p{color:#4A5A6A;line-height:1.7}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.wordmark{display:inline-flex;align-items:center;font-family:'Nunito',sans-serif;font-weight:600;font-size:1.5rem;line-height:1}
+.wordmark .seq{color:#2D7D8A}.wordmark .ra{color:#B83A2E}.wordmark .ai-tag{color:#2D7D8A;font-size:0.65em;margin-left:3px}
+
+#navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:16px 0;transition:all 0.3s ease;background:transparent}
+#navbar.scrolled{background:#fff;box-shadow:0 2px 20px rgba(30,42,58,0.1);padding:10px 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.nav-logo{display:flex;align-items:center;text-decoration:none;margin-left:-112px;margin-top:-6px}
+.nav-logo-img{height:120px;width:auto;transition:filter 0.3s ease;filter:drop-shadow(0 0 6px rgba(255,255,255,0.5))}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:0.88rem;color:rgba(255,255,255,0.9);transition:color 0.2s}
+.nav-links a:hover{color:#4DC9D9}
+#navbar.scrolled .nav-links a{color:#1E2A3A}
+#navbar.scrolled .nav-links a:hover{color:#2D7D8A}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:50px;padding:13px 26px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.92rem;transition:all 0.25s ease;cursor:pointer;text-decoration:none}
+.btn-primary{background:#2D7D8A;color:#fff;border:2px solid #2D7D8A}
+.btn-primary:hover{background:#1E2A3A;border-color:#1E2A3A;transform:scale(1.03)}
+
+.legal-hero{padding:160px 0 60px;background:linear-gradient(135deg,#1E2A3A 0%,#2D3E50 100%);text-align:center}
+.legal-hero h1{color:#fff;font-size:clamp(2rem,4vw,2.8rem);margin-bottom:12px}
+.legal-hero p{color:rgba(255,255,255,0.6);font-size:0.95rem}
+
+.legal-body{padding:60px 0 80px}
+.legal-content{max-width:800px;margin:0 auto}
+.legal-content h2{font-size:1.3rem;margin:40px 0 14px;color:#1E2A3A}
+.legal-content h2:first-child{margin-top:0}
+.legal-content p{margin-bottom:14px;font-size:0.94rem}
+.legal-content ul{list-style:disc;padding-left:24px;margin-bottom:14px}
+.legal-content ul li{color:#4A5A6A;font-size:0.94rem;line-height:1.7;margin-bottom:6px}
+
+.compliance-highlight{background:linear-gradient(135deg,#f0fafb,#e8f4f0);border-left:4px solid #2D7D8A;border-radius:0 12px 12px 0;padding:24px 28px;margin:24px 0}
+.compliance-highlight p{color:#1E2A3A;font-weight:500;margin-bottom:0}
+
+footer{background:#1E2A3A;padding:40px 0}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap}
+.footer-links a{font-size:0.84rem;color:rgba(255,255,255,0.45);transition:color 0.2s}
+.footer-links a:hover{color:#4DC9D9}
+.footer-copy{font-size:0.82rem;color:rgba(255,255,255,0.35)}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-logo{margin-left:-40px}
+  .legal-hero{padding:120px 0 40px}
+  .footer-inner{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="assets/logo.png" alt="Seqora AI" class="nav-logo-img"></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="medspa.html">Med Spa</a>
+        <a href="pi-law.html">PI Law</a>
+        <a href="dental.html">Dental</a>
+        <a href="index.html#contact" class="btn btn-primary" style="padding:10px 22px;font-size:0.84rem">Book a Call</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="legal-hero">
+  <div class="container">
+    <h1>HIPAA Compliance</h1>
+    <p>Our commitment to protecting healthcare data</p>
+  </div>
+</section>
+
+<section class="legal-body">
+  <div class="container">
+    <div class="legal-content">
+
+      <h2>Our Commitment to HIPAA</h2>
+      <div class="compliance-highlight">
+        <p>At Seqora AI, HIPAA compliance is not an add-on — it's the foundation of every system we build. All client data is processed on private, encrypted infrastructure with zero exposure to public AI platforms.</p>
+      </div>
+
+      <h2>What is HIPAA?</h2>
+      <p>The Health Insurance Portability and Accountability Act (HIPAA) establishes national standards for protecting sensitive patient health information (Protected Health Information, or PHI) from being disclosed without the patient's consent or knowledge. As a technology partner to healthcare practices, Seqora AI operates as a Business Associate and adheres to all applicable HIPAA requirements.</p>
+
+      <h2>Technical Safeguards</h2>
+      <p>Our infrastructure implements comprehensive technical safeguards to protect PHI:</p>
+      <ul>
+        <li><strong>End-to-End Encryption:</strong> All data is encrypted in transit (TLS 1.3) and at rest (AES-256) across every system and communication channel.</li>
+        <li><strong>Isolated Server Infrastructure:</strong> Client data is processed on private, isolated servers — never on shared public AI platforms like standard ChatGPT or other consumer tools.</li>
+        <li><strong>Access Controls:</strong> Role-based access with multi-factor authentication. Only authorized personnel can access client systems and data.</li>
+        <li><strong>Audit Trails:</strong> Comprehensive logging of all data access, modifications, and system interactions for full traceability.</li>
+        <li><strong>Automatic Session Termination:</strong> Inactive sessions are automatically terminated to prevent unauthorized access.</li>
+      </ul>
+
+      <h2>Administrative Safeguards</h2>
+      <ul>
+        <li><strong>Business Associate Agreements (BAAs):</strong> We execute BAAs with all healthcare clients before handling any PHI, as required by HIPAA.</li>
+        <li><strong>Employee Training:</strong> All team members undergo HIPAA compliance training and are bound by confidentiality agreements.</li>
+        <li><strong>Incident Response:</strong> We maintain a documented incident response plan for potential data breaches, including notification procedures within HIPAA-required timeframes.</li>
+        <li><strong>Risk Assessments:</strong> Regular security risk assessments are conducted to identify and mitigate potential vulnerabilities.</li>
+        <li><strong>Vendor Management:</strong> All third-party vendors and subprocessors are vetted for HIPAA compliance before integration.</li>
+      </ul>
+
+      <h2>Physical Safeguards</h2>
+      <ul>
+        <li><strong>Secure Data Centers:</strong> Our infrastructure is hosted in SOC 2 Type II certified data centers with physical access controls, surveillance, and environmental protections.</li>
+        <li><strong>Data Sovereignty:</strong> Client data is stored within specified geographic regions and never transferred to unauthorized jurisdictions.</li>
+      </ul>
+
+      <h2>What This Means for Your Practice</h2>
+      <p>When you work with Seqora AI, you can be confident that:</p>
+      <ul>
+        <li>Patient data never touches a public AI platform</li>
+        <li>All communications (SMS, email, voice) are sent through HIPAA-compliant channels</li>
+        <li>Your AI receptionist, intake forms, and automation workflows meet or exceed HIPAA requirements</li>
+        <li>Complete audit trails are available for compliance reviews</li>
+        <li>A signed BAA covers all data handling between your practice and Seqora AI</li>
+      </ul>
+
+      <h2>Additional Compliance Standards</h2>
+      <p>Beyond HIPAA, our systems are designed to support compliance with:</p>
+      <ul>
+        <li><strong>SOC 2:</strong> Service Organization Control standards for security, availability, and confidentiality</li>
+        <li><strong>Attorney-Client Privilege:</strong> For law firm clients, our systems maintain the confidentiality required by legal ethics rules</li>
+        <li><strong>State Privacy Laws:</strong> Including CCPA (California) and other applicable state-level privacy regulations</li>
+      </ul>
+
+      <h2>Questions About Compliance?</h2>
+      <p>We're happy to discuss our compliance framework in detail, provide documentation for your compliance officer, or walk through our security architecture during a consultation.</p>
+      <ul>
+        <li><strong>Email:</strong> gabriel@seqora.io</li>
+        <li><strong>Phone:</strong> (415) 718-6439</li>
+      </ul>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="index.html"><img src="assets/logo.png" alt="Seqora AI" style="height:80px;width:auto;filter:drop-shadow(0 0 6px rgba(255,255,255,0.5))"></a>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="medspa.html">Med Spa</a>
+        <a href="pi-law.html">PI Law</a>
+        <a href="dental.html">Dental</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Seqora AI. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const navbar = document.getElementById('navbar');
+  function updateNav(){
+    if (!navbar) return;
+    if (window.scrollY > 60) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+})();
+</script>
+</body>
+</html>

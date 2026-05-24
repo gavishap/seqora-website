@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Injury Law Firm AI Automation — Seqora AI</title>
+<meta name="description" content="Stop losing $780,000/year to missed calls and slow intake. AI automation for PI law firms that signs every viable case, processes records in minutes, and never misses a deadline.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;color:#1E2A3A;background:#fff;overflow-x:hidden;line-height:1.6}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+h1,h2,h3,h4,h5,h6{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;line-height:1.2;color:#1E2A3A}
+p{color:#4A5A6A;line-height:1.7}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.wordmark{display:inline-flex;align-items:center;font-family:'Nunito',sans-serif;font-weight:600;font-size:1.5rem;line-height:1}
+.wordmark .seq{color:#2D7D8A}.wordmark .ra{color:#B83A2E}.wordmark .ai-tag{color:#2D7D8A;font-size:0.65em;margin-left:3px}
+
+/* NAV */
+#navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:16px 0;transition:all 0.3s ease;background:transparent}
+#navbar.scrolled{background:#fff;box-shadow:0 2px 20px rgba(30,42,58,0.1);padding:10px 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.nav-logo{display:flex;align-items:center;text-decoration:none;margin-left:-112px;margin-top:-6px}
+.nav-logo-img{height:120px;width:auto;transition:filter 0.3s ease;filter:drop-shadow(0 0 6px rgba(255,255,255,0.5))}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:0.88rem;color:rgba(255,255,255,0.9);transition:color 0.2s}
+.nav-links a:hover{color:#4DC9D9}
+#navbar.scrolled .nav-links a{color:#1E2A3A}
+#navbar.scrolled .nav-links a:hover{color:#2D7D8A}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:50px;padding:13px 26px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.92rem;transition:all 0.25s ease;cursor:pointer;text-decoration:none}
+.btn-primary{background:#2D7D8A;color:#fff;border:2px solid #2D7D8A}
+.btn-primary:hover{background:#1E2A3A;border-color:#1E2A3A;transform:scale(1.03)}
+.btn-cta{background:linear-gradient(135deg,#B83A2E,#d4463a);color:#fff;border:none;box-shadow:0 4px 20px rgba(184,58,46,0.4)}
+.btn-cta:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 30px rgba(184,58,46,0.5)}
+.btn-lg{padding:18px 36px;font-size:1.05rem}
+.btn-white{background:#fff;color:#2D7D8A;border:2px solid #fff}
+.btn-white:hover{background:transparent;color:#fff}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:all 0.3s}
+#navbar.scrolled .hamburger span{background:#1E2A3A}
+.nav-drawer{display:none;position:fixed;top:0;left:0;width:100%;background:#fff;z-index:999;padding:80px 24px 32px;box-shadow:0 8px 32px rgba(30,42,58,0.15);transform:translateY(-100%);transition:transform 0.35s ease}
+.nav-drawer.open{transform:translateY(0)}
+.nav-drawer-links{display:flex;flex-direction:column;gap:4px;margin-bottom:24px}
+.nav-drawer-links a{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.05rem;color:#1E2A3A;padding:12px 0;border-bottom:1px solid #E8E4DF;display:block}
+@media(max-width:1200px){
+  .nav-logo{margin-left:-40px}
+  .nav-logo-img{height:100px}
+}
+@media(max-width:768px){
+  .nav-logo{margin-left:-10px}
+  .nav-logo-img{height:90px}
+}
+@media(max-width:480px){
+  .nav-logo{margin-left:-5px}
+  .nav-logo-img{height:85px}
+}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-left{opacity:0;transform:translateX(-40px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-left.visible{opacity:1;transform:translateX(0)}
+.fade-right{opacity:0;transform:translateX(40px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-right.visible{opacity:1;transform:translateX(0)}
+.d1{transition-delay:0.1s}.d2{transition-delay:0.2s}.d3{transition-delay:0.3s}.d4{transition-delay:0.4s}.d5{transition-delay:0.5s}.d6{transition-delay:0.6s}
+
+/* HERO - legal/justice theme */
+#hero{min-height:100vh;background:linear-gradient(135deg,#0D1B2A 0%,#1E2A3A 55%,#1a3d45 100%);display:flex;align-items:center;padding:120px 0 80px;overflow:hidden;position:relative}
+#hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 60%,rgba(45,125,138,0.12) 0%,transparent 60%)}
+#hero::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#B83A2E,#2D7D8A,#4DC9D9)}
+.hero-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.particle{position:absolute;width:2px;height:2px;background:rgba(77,201,217,0.35);border-radius:50%;animation:drift linear infinite}
+@keyframes drift{0%{transform:translateY(100vh);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-100px) translateX(30px);opacity:0}}
+.hero-niche-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(184,58,46,0.18);border:1px solid rgba(184,58,46,0.45);border-radius:50px;padding:7px 18px;margin-bottom:20px}
+.hero-niche-tag span{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#ff8b82}
+.hero-niche-tag::before{content:'⚖️';font-size:0.9rem}
+.hero-h1{font-size:clamp(2.2rem,4.2vw,3.6rem);font-weight:800;color:#fff;margin-bottom:24px;line-height:1.1}
+.hero-h1 .highlight{color:#4DC9D9}
+.hero-h1 .red{color:#ff8b82}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,0.8);margin-bottom:40px;max-width:580px;line-height:1.75}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:48px}
+.hero-proof-row{display:flex;flex-wrap:wrap;gap:12px}
+.proof-pill{background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.18);border-radius:50px;padding:8px 16px;display:flex;align-items:center;gap:8px;backdrop-filter:blur(6px)}
+.proof-pill .pp-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:800;color:#4DC9D9}
+.proof-pill .pp-label{font-size:0.77rem;color:rgba(255,255,255,0.72);font-weight:500}
+.hero-graphic{flex-shrink:0}
+.hero-dashboard{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:28px;width:360px;backdrop-filter:blur(10px);animation:floatY 4s ease-in-out infinite}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.dash-header{display:flex;align-items:center;gap:10px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.1)}
+.dash-dot{width:10px;height:10px;border-radius:50%}
+.dash-title{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:#fff;font-size:0.88rem}
+.dash-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.dash-stat{background:rgba(255,255,255,0.08);border-radius:10px;padding:14px}
+.dash-stat .ds-val{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.5rem;font-weight:800;color:#4DC9D9;line-height:1}
+.dash-stat .ds-lbl{font-size:0.72rem;color:rgba(255,255,255,0.6);margin-top:4px}
+.dash-stat.green .ds-val{color:#4ade80}
+.dash-stat.amber .ds-val{color:#fbbf24}
+.dash-alert{background:rgba(77,201,217,0.12);border:1px solid rgba(77,201,217,0.3);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.dash-alert svg{width:16px;height:16px;flex-shrink:0;color:#4DC9D9;fill:none;stroke:currentColor;stroke-width:2}
+.dash-alert p{font-size:0.78rem;color:rgba(255,255,255,0.85);margin:0;font-weight:500}
+.hero-inner{display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center;position:relative;z-index:1}
+
+/* COST OF DELAY */
+#cost{background:#0D1B2A;padding:90px 0;position:relative;overflow:hidden}
+#cost::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.01) 0px,rgba(255,255,255,0.01) 1px,transparent 1px,transparent 80px)}
+.pain-label{display:inline-block;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#ff8b82;background:rgba(184,58,46,0.15);border:1px solid rgba(184,58,46,0.3);border-radius:50px;padding:5px 16px;margin-bottom:18px}
+.cost-h2{font-size:clamp(1.9rem,3.2vw,2.8rem);color:#fff;margin-bottom:16px}
+.cost-sub{color:rgba(255,255,255,0.62);font-size:1rem;max-width:640px;margin-bottom:56px}
+.bleeding-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:48px}
+.bleed-card{background:rgba(184,58,46,0.09);border:1px solid rgba(184,58,46,0.22);border-radius:14px;padding:24px;text-align:center;transition:all 0.3s}
+.bleed-card:hover{background:rgba(184,58,46,0.17);transform:translateY(-4px)}
+.bleed-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:2.2rem;font-weight:800;color:#ff8b82;line-height:1;margin-bottom:8px}
+.bleed-label{font-size:0.8rem;color:rgba(255,255,255,0.62);font-weight:500;line-height:1.4}
+.cost-quote{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-left:4px solid #B83A2E;border-radius:0 12px 12px 0;padding:28px 32px;max-width:800px;margin:0 auto}
+.cost-quote p{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.12rem;font-weight:700;color:#fff;font-style:italic;margin:0;line-height:1.6}
+
+/* DREAM */
+#dream{background:#fff;padding:90px 0}
+.dream-intro{max-width:700px;margin:0 auto 56px;text-align:center}
+.section-label{display:inline-block;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#2D7D8A;background:#F0EDE8;border:1.5px solid rgba(45,125,138,0.3);border-radius:50px;padding:5px 16px;margin-bottom:16px}
+.dream-intro h2{font-size:clamp(1.9rem,3.2vw,2.8rem);margin-bottom:16px}
+.dream-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.dream-card{background:#fff;border:1px solid #E8E4DF;border-top:3px solid #2D7D8A;border-radius:14px;padding:28px;transition:all 0.35s;position:relative;overflow:hidden}
+.dream-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(30,42,58,0.14)}
+.dream-icon{width:48px;height:48px;background:linear-gradient(135deg,#2D7D8A,#1E2A3A);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.dream-icon svg{width:24px;height:24px;color:#fff;fill:none;stroke:currentColor;stroke-width:2}
+.dream-card h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+.dream-card p{font-size:0.86rem;color:#4A5A6A;margin:0;line-height:1.65}
+
+/* PRICING */
+#pricing{background:#F7F5F2;padding:90px 0}
+.pricing-intro{max-width:760px;margin:0 auto 16px;text-align:center}
+.pricing-intro h2{font-size:clamp(1.9rem,3.2vw,2.8rem);margin-bottom:16px}
+.pricing-note{text-align:center;max-width:680px;margin:0 auto 56px}
+.pricing-note p{font-size:0.9rem;color:#4A5A6A;background:#fff;border:1px solid #E8E4DF;border-radius:50px;padding:10px 20px;display:inline-block}
+.package-tabs{display:flex;gap:8px;justify-content:center;margin-bottom:48px;flex-wrap:wrap}
+.pkg-tab{padding:10px 22px;border-radius:50px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.85rem;cursor:pointer;transition:all 0.25s;border:2px solid #E8E4DF;background:#fff;color:#4A5A6A}
+.pkg-tab.active{background:#1E2A3A;color:#fff;border-color:#1E2A3A}
+.pkg-tab:hover:not(.active){border-color:#2D7D8A;color:#2D7D8A}
+.package-display{display:none}
+.package-display.active{display:block}
+.pkg-card{background:#fff;border:1px solid #E8E4DF;border-radius:20px;overflow:hidden;box-shadow:0 8px 40px rgba(30,42,58,0.08);position:relative}
+.pkg-card.featured{border:2px solid #2D7D8A;box-shadow:0 12px 56px rgba(45,125,138,0.2)}
+.pkg-banner{background:linear-gradient(135deg,#B83A2E,#2D7D8A);padding:6px 0;text-align:center}
+.pkg-banner span{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#fff}
+.pkg-header{background:linear-gradient(135deg,#0D1B2A 0%,#1E2A3A 60%,#2D7D8A 100%);padding:40px 44px}
+.pkg-tier-badge{display:inline-block;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);border-radius:50px;padding:5px 14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.82);margin-bottom:16px}
+.pkg-header h2{font-size:clamp(1.6rem,2.5vw,2.1rem);color:#fff;margin-bottom:10px}
+.pkg-tagline{color:rgba(255,255,255,0.72);font-size:0.92rem;margin-bottom:28px}
+.pkg-price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.pkg-price{font-family:'Plus Jakarta Sans',sans-serif;font-size:3.2rem;font-weight:800;color:#fff;line-height:1}
+.pkg-price-detail{color:rgba(255,255,255,0.68);font-size:0.88rem}
+.pkg-pif{background:rgba(77,201,217,0.18);border:1px solid rgba(77,201,217,0.38);border-radius:8px;padding:8px 16px;display:inline-flex;align-items:center;gap:8px;margin-top:10px}
+.pkg-pif span{font-size:0.82rem;color:#4DC9D9;font-weight:600}
+.pkg-pif strong{color:#fff;font-size:0.88rem}
+.pkg-body{padding:40px 44px}
+.pkg-section-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#8A9BA8;margin-bottom:16px}
+.feature-list{display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
+.feature-item{display:flex;align-items:flex-start;gap:12px}
+.feature-check{width:22px;height:22px;background:linear-gradient(135deg,#2D7D8A,#1E2A3A);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.feature-check svg{width:12px;height:12px;color:#fff;fill:none;stroke:currentColor;stroke-width:3}
+.feature-text{font-size:0.9rem;color:#1E2A3A;font-weight:500;line-height:1.5}
+.feature-text span{color:#4A5A6A;font-weight:400}
+
+/* BONUS STACK */
+.bonus-section{background:#F7F5F2;border-radius:14px;padding:28px;margin-bottom:32px}
+.bonus-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.bonus-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:800;color:#1E2A3A}
+.bonus-total{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.88rem;font-weight:700;color:#2D7D8A}
+.bonus-list{display:flex;flex-direction:column;gap:10px}
+.bonus-item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #E8E4DF;border-radius:10px;padding:12px 16px}
+.bonus-item-left{display:flex;align-items:center;gap:10px}
+.bonus-gift{font-size:1.1rem}
+.bonus-name{font-size:0.85rem;color:#1E2A3A;font-weight:600;line-height:1.3}
+.bonus-val{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.88rem;font-weight:800;color:#2D7D8A;white-space:nowrap;flex-shrink:0}
+
+/* GUARANTEE */
+.guarantee-section{background:linear-gradient(135deg,#1E2A3A,#2D7D8A);border-radius:14px;padding:28px;margin-bottom:32px;position:relative;overflow:hidden}
+.guarantee-section::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border:2px solid rgba(77,201,217,0.18);border-radius:50%}
+.guar-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(77,201,217,0.2);border:1px solid rgba(77,201,217,0.38);border-radius:50px;padding:5px 14px;margin-bottom:14px}
+.guar-badge svg{width:14px;height:14px;color:#4DC9D9;fill:none;stroke:currentColor;stroke-width:2.5}
+.guar-badge span{font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#4DC9D9;font-family:'Plus Jakarta Sans',sans-serif}
+.guarantee-section h3{font-size:1.12rem;color:#fff;margin-bottom:10px}
+.guarantee-section p{font-size:0.88rem;color:rgba(255,255,255,0.78);margin:0;line-height:1.65}
+
+/* ROI BOX */
+.roi-box{border:2px solid #E8E4DF;border-radius:14px;padding:28px;margin-bottom:36px}
+.roi-box h4{font-size:1rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.roi-box h4::before{content:'📊';font-size:1.1rem}
+.roi-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.roi-stat{text-align:center;padding:16px 8px;background:#F7F5F2;border-radius:10px}
+.roi-stat .rv{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.5rem;font-weight:800;color:#2D7D8A;line-height:1;margin-bottom:4px}
+.roi-stat .rl{font-size:0.75rem;color:#4A5A6A;font-weight:500}
+
+/* SCARCITY */
+.scarcity-bar{background:linear-gradient(135deg,#B83A2E,#8a2218);border-radius:12px;padding:20px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.scarcity-bar svg{flex-shrink:0;width:24px;height:24px;color:#ffd580;fill:none;stroke:currentColor;stroke-width:2}
+.scarcity-text strong{display:block;font-family:'Plus Jakarta Sans',sans-serif;color:#fff;font-size:0.98rem;margin-bottom:2px}
+.scarcity-text p{color:rgba(255,255,255,0.8);font-size:0.84rem;margin:0}
+.scarcity-spots{display:flex;align-items:center;gap:6px}
+.spot-dot{width:12px;height:12px;border-radius:50%}
+.spot-taken{background:#ff8b82}
+.spot-open{background:rgba(255,255,255,0.3)}
+.pkg-cta-section{text-align:center;padding-top:8px}
+.pkg-cta-section .btn{width:100%;justify-content:center;max-width:440px;font-size:1rem;padding:18px 32px}
+.pkg-cta-sub{font-size:0.82rem;color:#8A9BA8;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px}
+.pkg-cta-sub::before{content:'🔒';font-size:0.9rem}
+
+/* COMPARISON */
+#comparison{background:#fff;padding:90px 0}
+.comparison-intro{max-width:700px;margin:0 auto 56px;text-align:center}
+.comparison-intro h2{font-size:clamp(1.9rem,3.2vw,2.8rem);margin-bottom:16px}
+.comp-table-wrap{overflow-x:auto}
+.comp-table{width:100%;border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden;box-shadow:0 8px 40px rgba(30,42,58,0.1)}
+.comp-table th{background:#1E2A3A;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.88rem;font-weight:700;padding:18px 20px;text-align:left}
+.comp-table th:first-child{width:220px}
+.comp-table th.featured-col{background:#2D7D8A}
+.comp-table td{padding:14px 20px;font-size:0.87rem;border-bottom:1px solid #E8E4DF;vertical-align:middle}
+.comp-table tr:last-child td{border-bottom:none}
+.comp-table tr:hover td{background:#F7F5F2}
+.comp-table td:first-child{font-weight:600;color:#1E2A3A}
+.comp-table td.feat-cell{background:rgba(45,125,138,0.04)}
+.check-yes{color:#2D7D8A;font-size:1.2rem}
+.check-no{color:#E8E4DF;font-size:1.2rem}
+.tier-price-cell{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;color:#2D7D8A;font-size:1rem}
+
+/* URGENCY */
+#urgency{background:#1E2A3A;padding:56px 0}
+.urgency-inner{text-align:center}
+.urgency-inner h2{font-size:clamp(1.7rem,3vw,2.4rem);color:#fff;margin-bottom:16px}
+.urgency-inner p{color:rgba(255,255,255,0.7);max-width:600px;margin:0 auto 36px;font-size:1rem}
+.exclusivity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:800px;margin:0 auto 48px}
+.excl-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:24px;text-align:center}
+.excl-icon{font-size:2rem;margin-bottom:12px}
+.excl-card h4{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.92rem;font-weight:700;color:#fff;margin-bottom:6px}
+.excl-card p{font-size:0.82rem;color:rgba(255,255,255,0.58);margin:0;line-height:1.5}
+
+/* FAQ */
+#faq{background:#F7F5F2;padding:90px 0}
+.faq-intro{max-width:700px;margin:0 auto 56px;text-align:center}
+.faq-intro h2{font-size:clamp(1.9rem,3.2vw,2.8rem);margin-bottom:16px}
+.faq-list{max-width:820px;margin:0 auto}
+.faq-item{background:#fff;border:1px solid #E8E4DF;border-radius:12px;margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;padding:20px 24px;cursor:pointer;background:none;border:none;text-align:left;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.95rem;color:#1E2A3A;gap:16px}
+.faq-arrow{width:20px;height:20px;flex-shrink:0;transition:transform 0.3s;fill:none;stroke:#2D7D8A;stroke-width:2.5}
+.faq-q.open .faq-arrow{transform:rotate(180deg)}
+.faq-body{max-height:0;overflow:hidden;transition:max-height 0.4s ease}
+.faq-body.open{max-height:400px}
+.faq-content{padding:0 24px 20px;font-size:0.88rem;color:#4A5A6A;line-height:1.75}
+
+/* FINAL CTA */
+#final-cta{background:linear-gradient(135deg,#0D1B2A 0%,#1E2A3A 50%,#2D7D8A 100%);padding:100px 0;position:relative;overflow:hidden}
+#final-cta::before{content:'';position:absolute;bottom:-50%;left:-10%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(77,201,217,0.08),transparent 70%)}
+.final-cta-inner{text-align:center;position:relative;z-index:1}
+.final-cta-inner h2{font-size:clamp(2rem,3.5vw,3rem);color:#fff;margin-bottom:20px;max-width:720px;margin-left:auto;margin-right:auto}
+.final-cta-inner p{color:rgba(255,255,255,0.75);font-size:1.05rem;max-width:600px;margin:0 auto 40px;line-height:1.75}
+.final-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.final-trust{display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+.ft-item{display:flex;align-items:center;gap:6px;font-size:0.82rem;color:rgba(255,255,255,0.62)}
+.ft-item::before{content:'✓';color:#4DC9D9;font-weight:700}
+
+/* FOOTER */
+footer{background:#0D1B2A;padding:40px 0}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap}
+.footer-links a{font-size:0.84rem;color:rgba(255,255,255,0.48);transition:color 0.2s}
+.footer-links a:hover{color:#4DC9D9}
+.footer-copy{font-size:0.82rem;color:rgba(255,255,255,0.38)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.hero-inner{grid-template-columns:1fr}.hero-graphic{display:none}.bleeding-grid{grid-template-columns:1fr 1fr}.dream-grid{grid-template-columns:1fr 1fr}.pkg-header,.pkg-body{padding:28px 24px}.roi-stats{grid-template-columns:1fr}.exclusivity-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}.nav-drawer{display:block}.bleeding-grid{grid-template-columns:1fr 1fr}.dream-grid{grid-template-columns:1fr}.pkg-price{font-size:2.4rem}.scarcity-bar{flex-direction:column;text-align:center}.exclusivity-grid{grid-template-columns:1fr}.comp-table th,.comp-table td{padding:12px 14px;font-size:0.82rem}}
+@media(max-width:480px){.bleeding-grid{grid-template-columns:1fr}.hero-ctas{flex-direction:column}.final-ctas{flex-direction:column;align-items:center}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="Logo Transparent Combined.png" alt="Seqora AI" class="nav-logo-img">
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="medspa.html">Med Spa</a>
+        <a href="pi-law.html" style="color:#4DC9D9">PI Law</a>
+        <a href="dental.html">Dental Implants</a>
+        <a href="index.html#contact" class="btn btn-primary" style="padding:10px 22px;font-size:0.84rem">Book a Call</a>
+      </div>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+<div class="nav-drawer" id="navDrawer">
+  <div class="nav-drawer-links">
+    <a href="index.html">Home</a>
+    <a href="medspa.html">Med Spa & Plastic Surgery</a>
+    <a href="pi-law.html">Personal Injury Law</a>
+    <a href="dental.html">Dental Implants</a>
+  </div>
+  <a href="index.html#contact" class="btn btn-primary" style="width:100%;justify-content:center">Book a Strategy Call</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-particles" id="particles"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-niche-tag fade-up"><span>Personal Injury Law Firms</span></div>
+        <h1 class="hero-h1 fade-up d1">
+          Every Missed Call Is a<br><span class="red">Five-Figure Loss.</span><br>Every Record Review Hour<br>Is a <span class="highlight">Case Not Settled.</span>
+        </h1>
+        <p class="hero-sub fade-up d2">35% of your calls go to voicemail — 78% of PI clients hire the first attorney to respond. Your paralegals spend 40–80 hours per case on records. Meanwhile, leads go cold. We fix all of it — in days.</p>
+        <div class="hero-ctas fade-up d3">
+          <a href="#pricing" class="btn btn-cta btn-lg">See Our Packages →</a>
+          <a href="index.html#contact" class="btn btn-white btn-lg">Book a Free Audit</a>
+        </div>
+        <div class="hero-proof-row fade-up d4">
+          <div class="proof-pill"><span class="pp-num">$780K+</span><span class="pp-label">Lost Per Year to Missed Calls</span></div>
+          <div class="proof-pill"><span class="pp-num">78%</span><span class="pp-label">Hire First Responder</span></div>
+          <div class="proof-pill"><span class="pp-num">40–80hr</span><span class="pp-label">Per Case — Med Records</span></div>
+          <div class="proof-pill"><span class="pp-num">4.7×</span><span class="pp-label">Minimum ROI Guarantee</span></div>
+        </div>
+      </div>
+      <div class="hero-graphic">
+        <div class="hero-dashboard fade-right d2">
+          <div class="dash-header">
+            <div class="dash-dot" style="background:#ff5f57"></div>
+            <div class="dash-dot" style="background:#febc2e"></div>
+            <div class="dash-dot" style="background:#28c840"></div>
+            <span class="dash-title">Seqora Case Dashboard</span>
+          </div>
+          <div class="dash-stat-row">
+            <div class="dash-stat green">
+              <div class="ds-val">12</div>
+              <div class="ds-lbl">New Cases Signed This Month</div>
+            </div>
+            <div class="dash-stat">
+              <div class="ds-val">&lt;30s</div>
+              <div class="ds-lbl">Avg Lead Response Time</div>
+            </div>
+          </div>
+          <div class="dash-stat-row">
+            <div class="dash-stat amber">
+              <div class="ds-val">47min</div>
+              <div class="ds-lbl">Avg Record Summary (was 52hr)</div>
+            </div>
+            <div class="dash-stat">
+              <div class="ds-val">0</div>
+              <div class="ds-lbl">Missed SOL Deadlines</div>
+            </div>
+          </div>
+          <div class="dash-alert">
+            <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <p>FirstCall AI just completed intake on a T-bone collision — case transferred to attorney</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COST -->
+<section id="cost">
+  <div class="container">
+    <div class="pain-label fade-up">The Revenue Bleed Is Real</div>
+    <h2 class="cost-h2 fade-up d1">What Slow Intake &amp; Manual Processes<br>Are Actually Costing Your Firm</h2>
+    <p class="cost-sub fade-up d2">These numbers are pulled from PI industry data, paralegal surveys, and attorney practice analytics. This is the real cost of the status quo.</p>
+    <div class="bleeding-grid">
+      <div class="bleed-card fade-up d1">
+        <div class="bleed-num" data-count="780" data-prefix="$" data-suffix="K+">$0</div>
+        <div class="bleed-label">Lost Per Year When 35% of Calls Go Unanswered</div>
+      </div>
+      <div class="bleed-card fade-up d2">
+        <div class="bleed-num" data-count="78" data-suffix="%">0%</div>
+        <div class="bleed-label">of PI Clients Hire the First Attorney Who Responds</div>
+      </div>
+      <div class="bleed-card fade-up d3">
+        <div class="bleed-num" data-count="80" data-suffix=" hrs">0</div>
+        <div class="bleed-label">Per Complex Case Spent by Paralegals on Medical Record Review</div>
+      </div>
+      <div class="bleed-card fade-up d4">
+        <div class="bleed-num" data-count="250" data-prefix="$" data-suffix="K">$0</div>
+        <div class="bleed-label">Potential Medicare Lien Penalty if Your Tracking Falls Through the Cracks</div>
+      </div>
+    </div>
+    <div class="cost-quote fade-up">
+      <p>"Your firm pays $442–$2,000 per PI lead. Right now, 35% call and get voicemail — during business hours. Your paralegals spend 40–80 hours per case on records that AI processes in minutes. You're paying premium acquisition costs to lose half your pipeline before a conversation even starts."</p>
+    </div>
+  </div>
+</section>
+
+<!-- DREAM -->
+<section id="dream">
+  <div class="container">
+    <div class="dream-intro">
+      <div class="section-label fade-up">The Dream Outcome</div>
+      <h2 class="fade-up d1">What Your Firm Looks Like<br>Running on Seqora</h2>
+      <p class="fade-up d2">Every call answered. Every viable case signed. Every record summarized in minutes. Every demand letter drafted overnight. Every lien tracked. Every deadline monitored. Real-time visibility into every case, every metric, every dollar.</p>
+    </div>
+    <div class="dream-grid">
+      <div class="dream-card fade-up d1">
+        <div class="dream-icon"><svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></div>
+        <h3>Every Call Answered — Before Your Competitor</h3>
+        <p>AI intake agent "FirstCall" answers every call 24/7, conducts full PI intake, scores case severity, flags SOL concerns, and warm-transfers qualified leads with full summaries. English and Spanish.</p>
+      </div>
+      <div class="dream-card fade-up d2">
+        <div class="dream-icon"><svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+        <h3>Sub-30-Second Lead Response</h3>
+        <p>Every web form, chat, and social media inquiry gets a personalized SMS in under 30 seconds with AI-driven case qualification. Converts 78% of first-responders into signed clients.</p>
+      </div>
+      <div class="dream-card fade-up d3">
+        <div class="dream-icon"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
+        <h3>Medical Records Processed in Minutes</h3>
+        <p>Thousands of pages summarized in 47 minutes — not 80 hours. AI extracts, deduplicates, normalizes, and creates chronological summaries with pattern recognition that flags details humans miss.</p>
+      </div>
+      <div class="dream-card fade-up d4">
+        <div class="dream-icon"><svg viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></div>
+        <h3>Demand Letters Drafted Overnight</h3>
+        <p>AI generates demand letter drafts from case data: accident summary, medical narrative, itemized damages, legal analysis. Reduces a days-long process to minutes. Firms report 69% higher likelihood of reaching policy limits.</p>
+      </div>
+      <div class="dream-card fade-up d5">
+        <div class="dream-icon"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+        <h3>Zero Missed SOL Deadlines — Ever</h3>
+        <p>AI continuously monitors all deadlines across all cases with escalating alerts. Statute of Limitations Sentinel means one critical deadline can never slip through manual calendar errors.</p>
+      </div>
+      <div class="dream-card fade-up d6">
+        <div class="dream-icon"><svg viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div>
+        <h3>Complete Case Visibility in Real Time</h3>
+        <p>Real-time dashboard across every case: stage, outstanding tasks, deadlines, days since last client contact, lien status, and financial projections. Managing partner visibility without 5 AM status calls.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="pricing-intro">
+      <div class="section-label fade-up">Investment Packages</div>
+      <h2 class="fade-up d1">Three Levels of AI Transformation<br>for Personal Injury Law Firms</h2>
+      <p class="fade-up d2">From 90-day case acceleration to full-stack AI law firm transformation. Every package is backed by ironclad guarantees — because we know what this system delivers.</p>
+    </div>
+    <div class="pricing-note fade-up">
+      <p>⚖️ <strong>Hormozi Method:</strong> We present the full system first. The $32K Total Intelligence package pays for itself with one medical malpractice case. Budget-conscious? The $22K entry starts signing cases within 30 days.</p>
+    </div>
+    <div class="package-tabs fade-up">
+      <button class="pkg-tab active" data-pkg="tier3">Tier 3 — Total Intelligence <span style="font-size:0.75rem;opacity:0.7">$32K</span></button>
+      <button class="pkg-tab" data-pkg="tier2">Tier 2 — Litigation Engine <span style="font-size:0.75rem;opacity:0.7">$28K</span></button>
+      <button class="pkg-tab" data-pkg="tier1">Tier 1 — Case Capture <span style="font-size:0.75rem;opacity:0.7">$22K</span></button>
+    </div>
+
+    <!-- TIER 3 -->
+    <div class="package-display active" id="pkg-tier3">
+      <div class="pkg-card featured fade-up">
+        <div class="pkg-banner"><span>⚖️ Full-Stack AI Law Firm Transformation — Acquisition, Operations, Case Intelligence &amp; Strategic Dominance</span></div>
+        <div class="pkg-header">
+          <div class="pkg-tier-badge">Tier 3 — Flagship</div>
+          <h2>The PI Total Intelligence System</h2>
+          <p class="pkg-tagline">Your firm operates as the most technologically advanced PI practice in your market. One medical malpractice case pays for the entire year.</p>
+          <div class="pkg-price-row">
+            <span class="pkg-price">$32,000</span>
+            <span class="pkg-price-detail">/ 6-month engagement ($5,333/mo)</span>
+          </div>
+          <div class="pkg-pif">
+            <span>💳 Pay-in-Full Discount:</span>
+            <strong>$28,800 (save $3,200)</strong>
+          </div>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-section-title">Everything Included</div>
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>All Tier 1 &amp; Tier 2 Systems</strong> <span>— Complete intake/acquisition + full case prep &amp; operations automation stack</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Case File RAG Intelligence System</strong> <span>— Conversational AI over all case files. "When did PT start?" or "Show all visits mentioning back pain." Source-cited in seconds.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>AI Competitive Intelligence Agent</strong> <span>— Monitor competitor advertising spend, Google rankings, review volume, new practice areas, and settlement results. Monthly briefing.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>AI Content &amp; Social Campaign Engine</strong> <span>— Educational content from your case expertise (no client details), scheduled across platforms, builds authority positioning.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Financial Analytics Agent</strong> <span>— "What's our true CAC by channel?" "Which case types have highest ROI?" "Project revenue based on current pipeline." In plain language.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Quarterly AI Strategy Briefing</strong> <span>— AI-generated report analyzing firm performance, market trends, competitive positioning, and strategic recommendations.</span></div>
+            </div>
+          </div>
+
+          <div class="bonus-section">
+            <div class="bonus-header">
+              <div class="bonus-title">🎁 Complete Bonus Stack</div>
+              <div class="bonus-total">Total Value: $11,991</div>
+            </div>
+            <div class="bonus-list">
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">💰</span><span class="bonus-name">$500K Pipeline Audit — Every unsigned lead with recoverable case value calculated</span></div><span class="bonus-val">$3,500</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">📋</span><span class="bonus-name">Intake Conversion Scorecard — Mystery-shop assessment vs. top-performing firms</span></div><span class="bonus-val">$2,497</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">📊</span><span class="bonus-name">Speed-to-Lead Dashboard — Response times, conversion rates, cost per signed case</span></div><span class="bonus-val">$997</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">🌙</span><span class="bonus-name">After-Hours Gold Mine Report — Calls lost outside business hours with projected recovery</span></div><span class="bonus-val">$497</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">⚡</span><span class="bonus-name">Paralegal Capacity Analysis — Time recovered through AI automation, FTE savings</span></div><span class="bonus-val">$2,500</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">📈</span><span class="bonus-name">Case Valuation Enhancement Report — Patterns where higher demands could've been pursued</span></div><span class="bonus-val">$2,000</span></div>
+              <div class="bonus-item" style="border-color:#2D7D8A;background:rgba(45,125,138,0.06)"><div class="bonus-item-left"><span class="bonus-gift">🤖</span><span class="bonus-name"><strong>Custom AI Case Evaluation Model</strong> — Trained on your settlements to estimate case value at intake</span></div><span class="bonus-val">$5,000</span></div>
+              <div class="bonus-item" style="border-color:#2D7D8A;background:rgba(45,125,138,0.06)"><div class="bonus-item-left"><span class="bonus-gift">🗺️</span><span class="bonus-name"><strong>Annual Strategic Planning Session</strong> — Half-day session aligning AI with firm growth objectives</span></div><span class="bonus-val">$3,000</span></div>
+            </div>
+          </div>
+
+          <div class="guarantee-section">
+            <div class="guar-badge"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>Triple Guarantee</span></div>
+            <h3>10-Case Guarantee + Paralegal Multiplier + Market Dominance Guarantee</h3>
+            <p>10 additional signed cases within 90 days OR we work free. Your paralegal team saves 30+ hours/week within 90 days OR we optimize at no charge. Google review rating AND intake conversion rate both improve within 120 days OR all analytics systems extended free for 120 additional days. Full 30-day refund if no measurable improvement.</p>
+          </div>
+
+          <div class="roi-box">
+            <h4>Conservative 6-Month ROI Calculation</h4>
+            <div class="roi-stats">
+              <div class="roi-stat"><div class="rv">$103K+</div><div class="rl">From 10 recovered cases</div></div>
+              <div class="roi-stat"><div class="rv">$175K+</div><div class="rl">Saved (paralegal, demand letters, liabilities)</div></div>
+              <div class="roi-stat"><div class="rv" style="color:#B83A2E">12–25×</div><div class="rl">Total ROI vs. $32K</div></div>
+            </div>
+          </div>
+
+          <div class="scarcity-bar">
+            <svg viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            <div class="scarcity-text">
+              <strong>Absolute Exclusivity — Only ONE Total Intelligence Client Per Major Market</strong>
+              <p>Maximum 1 new client per month. Full-stack integration demands dedicated engineering.</p>
+            </div>
+            <div class="scarcity-spots">
+              <div class="spot-dot spot-open"></div>
+            </div>
+          </div>
+          <div class="scarcity-bar" style="background:linear-gradient(135deg,#2D7D8A,#1E2A3A)">
+            <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div class="scarcity-text">
+              <strong>Charter Pricing — Projected to Rise to $40K–$45K as Case Studies Mature</strong>
+              <p>Lock in now during initial rollout. One medical malpractice fee covers the entire engagement 3.7× over.</p>
+            </div>
+          </div>
+
+          <div class="pkg-cta-section">
+            <a href="index.html#contact" class="btn btn-cta btn-lg">Claim Your Market — Book a Strategy Call →</a>
+            <p class="pkg-cta-sub">30-day money-back guarantee. One firm per metro market. Geographic exclusivity locked at signing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIER 2 -->
+    <div class="package-display" id="pkg-tier2">
+      <div class="pkg-card fade-up">
+        <div class="pkg-header">
+          <div class="pkg-tier-badge">Tier 2 — Most Popular</div>
+          <h2>The Litigation Operations Engine</h2>
+          <p class="pkg-tagline">Case acquisition + case prep automation. Paralegals handle 2–3× their current caseload. No deadline ever missed.</p>
+          <div class="pkg-price-row">
+            <span class="pkg-price">$28,000</span>
+            <span class="pkg-price-detail">/ 6-month engagement ($4,667/mo)</span>
+          </div>
+          <div class="pkg-pif">
+            <span>💳 Pay-in-Full Discount:</span>
+            <strong>$25,200 (save $2,800)</strong>
+          </div>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-section-title">Everything Included (Tier 1 + Operations Layer)</div>
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>All 8 Tier 1 Systems</strong> <span>— FirstCall AI, Speed-to-Lead Blitz, 7-Day Persistence Engine, Dead Case Resurrection, Consultation Lock, Client Pulse Automation, and more</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>AI Medical Record Summarization</strong> <span>— Thousands of pages in minutes. AI extracts, deduplicates, normalizes, creates chronological summaries, flags patterns humans miss.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>AI Demand Letter Drafting</strong> <span>— Auto-generate drafts from case data: accident summary, medical narrative, itemized damages, legal analysis. 69% higher likelihood of reaching policy limits.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Lien Tracking &amp; Resolution Dashboard</strong> <span>— AI-monitored Medicare/Medicaid/ERISA/private lien identification, deadline tracking, reduction letter drafting. Prevents $250K+ penalty exposure.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Automated Case Status Reporting</strong> <span>— Weekly reports across entire caseload: stage, outstanding tasks, deadlines, days since last client contact. Eliminates "where's my case?" calls.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Statute of Limitations Sentinel</strong> <span>— AI monitors all deadlines across all cases with escalating alerts. Zero tolerance for calendar entry errors.</span></div>
+            </div>
+          </div>
+
+          <div class="bonus-section">
+            <div class="bonus-header">
+              <div class="bonus-title">🎁 Bonus Stack</div>
+              <div class="bonus-total">Total Value: $9,491</div>
+            </div>
+            <div class="bonus-list">
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">💰</span><span class="bonus-name">$500K Pipeline Audit</span></div><span class="bonus-val">$3,500</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">📋</span><span class="bonus-name">Intake Conversion Scorecard</span></div><span class="bonus-val">$2,497</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">📊</span><span class="bonus-name">Speed-to-Lead Dashboard</span></div><span class="bonus-val">$997</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">🌙</span><span class="bonus-name">After-Hours Gold Mine Report</span></div><span class="bonus-val">$497</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">⚡</span><span class="bonus-name">Paralegal Capacity Analysis — Hours recovered, FTE savings projection</span></div><span class="bonus-val">$2,500</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">📈</span><span class="bonus-name">Case Valuation Enhancement Report — Identify under-demanded settlements</span></div><span class="bonus-val">$2,000</span></div>
+            </div>
+          </div>
+
+          <div class="guarantee-section">
+            <div class="guar-badge"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>Dual Guarantee</span></div>
+            <h3>10-Case Guarantee + Paralegal Multiplier Guarantee</h3>
+            <p>10 additional signed cases within 90 days OR we work free until delivered. AI document systems save your paralegal team 30+ hours/week within 90 days OR we continue optimizing at no charge. Full 30-day refund if no measurable improvement.</p>
+          </div>
+
+          <div class="roi-box">
+            <h4>Conservative 6-Month ROI Calculation</h4>
+            <div class="roi-stats">
+              <div class="roi-stat"><div class="rv">$103K+</div><div class="rl">Recovered cases (Tier 1)</div></div>
+              <div class="roi-stat"><div class="rv">$175K+</div><div class="rl">Saved (paralegal + demand letters + liens)</div></div>
+              <div class="roi-stat"><div class="rv" style="color:#B83A2E">9–18×</div><div class="rl">Total ROI vs. $28K</div></div>
+            </div>
+          </div>
+
+          <div class="scarcity-bar">
+            <svg viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            <div class="scarcity-text">
+              <strong>Geographic Exclusivity — One Firm Per Metro Market</strong>
+              <p>Max 2 Litigation Engine clients per month. Priority onboarding: full setup in 10 business days.</p>
+            </div>
+            <div class="scarcity-spots">
+              <div class="spot-dot spot-taken"></div>
+              <div class="spot-dot spot-open"></div>
+            </div>
+          </div>
+
+          <div class="pkg-cta-section">
+            <a href="index.html#contact" class="btn btn-primary btn-lg" style="max-width:440px;width:100%;justify-content:center">Claim Your Market — Book a Call →</a>
+            <p class="pkg-cta-sub">30-day money-back guarantee. One firm per metro market.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIER 1 -->
+    <div class="package-display" id="pkg-tier1">
+      <div class="pkg-card fade-up">
+        <div class="pkg-header">
+          <div class="pkg-tier-badge">Tier 1 — Best Starting Point</div>
+          <h2>The Case Capture Command Center</h2>
+          <p class="pkg-tagline">90-Day Signed Case Acceleration — Answer every call, sign every viable case, reactivate every dead lead.</p>
+          <div class="pkg-price-row">
+            <span class="pkg-price">$22,000</span>
+            <span class="pkg-price-detail">/ 6-month engagement ($3,667/mo)</span>
+          </div>
+          <div class="pkg-pif">
+            <span>💳 Pay-in-Full Discount:</span>
+            <strong>$19,800 (save $2,200)</strong>
+          </div>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-section-title">8 Done-For-You AI Systems</div>
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>24/7 AI Legal Intake Agent "FirstCall"</strong> <span>— Full PI intake, case type identification, severity scoring, SOL flagging, warm transfer with summaries. English &amp; Spanish.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Speed-to-Lead Blitz</strong> <span>— Sub-30-second personalized SMS to every web form, chat, and social media message with AI case qualification.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>7-Day Intake Persistence Engine</strong> <span>— Multi-channel, 7-touchpoint follow-up over 7 days for leads that don't sign on first contact.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Dead Case Resurrection Campaigns</strong> <span>— AI outreach to every unsigned lead from past 12 months. Personalized by case type, re-qualifying, scheduling consultations.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Consultation Lock System</strong> <span>— Multi-touchpoint reminders reducing no-shows from 25–30% to under 10%.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>Client Pulse Automation</strong> <span>— Automated case milestone updates. Reduces "where's my case?" calls by 60%+. Eliminates the #1 source of bar complaints.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>5-Star Case Resolution Reviews</strong> <span>— Automated review solicitation at settlement when satisfaction peaks.</span></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="feature-text"><strong>AI Website Qualifier</strong> <span>— 24/7 chatbot qualifying visitors, identifying case type, scheduling consultations.</span></div>
+            </div>
+          </div>
+
+          <div class="bonus-section">
+            <div class="bonus-header">
+              <div class="bonus-title">🎁 Bonus Stack</div>
+              <div class="bonus-total">Total Value: $7,491</div>
+            </div>
+            <div class="bonus-list">
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">💰</span><span class="bonus-name">$500K Pipeline Audit — Every unsigned lead with recoverable case value. Delivered Week 1.</span></div><span class="bonus-val">$3,500</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">📋</span><span class="bonus-name">Intake Conversion Scorecard — Mystery-shop vs. top-performing firms</span></div><span class="bonus-val">$2,497</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">📊</span><span class="bonus-name">Speed-to-Lead Dashboard — Real-time KPI tracking</span></div><span class="bonus-val">$997</span></div>
+              <div class="bonus-item"><div class="bonus-item-left"><span class="bonus-gift">🌙</span><span class="bonus-name">After-Hours Gold Mine Report — Calls lost outside business hours + recovery value</span></div><span class="bonus-val">$497</span></div>
+            </div>
+          </div>
+
+          <div class="guarantee-section">
+            <div class="guar-badge"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>The 10-Case Guarantee</span></div>
+            <h3>10 Additional Signed Cases in 90 Days — Guaranteed</h3>
+            <p>If our system doesn't generate at least 10 additional signed cases from recovered missed calls, dead leads, and after-hours intake within 90 days, we work free until it does. Full refund within 30 days if you don't see measurable improvement. No hoops.</p>
+          </div>
+
+          <div class="roi-box">
+            <h4>Conservative 6-Month ROI Calculation</h4>
+            <div class="roi-stats">
+              <div class="roi-stat"><div class="rv">$10,333</div><div class="rl">Average PI case fee (at 33.3%)</div></div>
+              <div class="roi-stat"><div class="rv">$103K+</div><div class="rl">At 10-case guarantee level</div></div>
+              <div class="roi-stat"><div class="rv" style="color:#B83A2E">4.7×</div><div class="rl">ROI vs. $22K Investment</div></div>
+            </div>
+          </div>
+
+          <div class="scarcity-bar">
+            <svg viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            <div class="scarcity-text">
+              <strong>Geographic Exclusivity — One PI Firm Per Metro Market</strong>
+              <p>Max 3 new PI clients per month. Fast-Action: Firms signing this month get Mass Tort Lead Qualification Module free ($2,997 value).</p>
+            </div>
+            <div class="scarcity-spots">
+              <div class="spot-dot spot-taken"></div>
+              <div class="spot-dot spot-open"></div>
+              <div class="spot-dot spot-open"></div>
+            </div>
+          </div>
+
+          <div class="pkg-cta-section">
+            <a href="index.html#contact" class="btn btn-primary btn-lg" style="max-width:440px;width:100%;justify-content:center">Start Signing More Cases — Book a Call →</a>
+            <p class="pkg-cta-sub">Most firms upgrade to Tier 2 within 60 days after first ROI proof</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section id="comparison">
+  <div class="container">
+    <div class="comparison-intro">
+      <div class="section-label fade-up">Side by Side</div>
+      <h2 class="fade-up d1">Compare All Three Packages</h2>
+    </div>
+    <div class="comp-table-wrap fade-up d1">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Tier 1 — Case Capture<br><span style="font-weight:400;opacity:0.75;font-size:0.82rem">$22,000</span></th>
+            <th class="featured-col">Tier 2 — Litigation Engine<br><span style="font-weight:400;opacity:0.85;font-size:0.82rem">$28,000</span></th>
+            <th>Tier 3 — Total Intelligence<br><span style="font-weight:400;opacity:0.75;font-size:0.82rem">$32,000</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>24/7 AI Legal Intake</td><td><span class="check-yes">✓</span></td><td class="feat-cell"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Speed-to-Lead (&lt;30 sec)</td><td><span class="check-yes">✓</span></td><td class="feat-cell"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Dead Case Resurrection</td><td><span class="check-yes">✓</span></td><td class="feat-cell"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Client Pulse Automation</td><td><span class="check-yes">✓</span></td><td class="feat-cell"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>SOL Sentinel</td><td><span class="check-no">—</span></td><td class="feat-cell"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>AI Medical Record Summarization</td><td><span class="check-no">—</span></td><td class="feat-cell"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>AI Demand Letter Drafting</td><td><span class="check-no">—</span></td><td class="feat-cell"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Lien Tracking Dashboard</td><td><span class="check-no">—</span></td><td class="feat-cell"><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Case File RAG Intelligence</td><td><span class="check-no">—</span></td><td class="feat-cell"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>AI Competitive Intelligence</td><td><span class="check-no">—</span></td><td class="feat-cell"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Financial Analytics Agent</td><td><span class="check-no">—</span></td><td class="feat-cell"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>AI Content &amp; Social Engine</td><td><span class="check-no">—</span></td><td class="feat-cell"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Geographic Exclusivity</td><td>Metro market</td><td class="feat-cell">Metro market</td><td>Metro market</td></tr>
+          <tr><td>Monthly Client Slots</td><td>3 max</td><td class="feat-cell">2 max</td><td>1 max</td></tr>
+          <tr><td>6-Month Price</td><td class="tier-price-cell">$22,000</td><td class="feat-cell tier-price-cell">$28,000</td><td class="tier-price-cell">$32,000</td></tr>
+          <tr><td>Pay-in-Full Price</td><td class="tier-price-cell">$19,800</td><td class="feat-cell tier-price-cell">$25,200</td><td class="tier-price-cell">$28,800</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCY -->
+<section id="urgency">
+  <div class="container">
+    <div class="urgency-inner">
+      <div class="section-label fade-up" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.18);color:rgba(255,255,255,0.78)">Why Act Now</div>
+      <h2 class="fade-up d1">The First Firm to Respond Wins the Case.<br>The First Firm to Sign Us Locks the Market.</h2>
+      <p class="fade-up d2">Geographic exclusivity is the ultimate defensive moat. Once your metro market is claimed, competing firms are permanently locked out of this technology.</p>
+      <div class="exclusivity-grid fade-up d2">
+        <div class="excl-card">
+          <div class="excl-icon">🏙️</div>
+          <h4>One Firm Per Market</h4>
+          <p>Once your metropolitan market is claimed, no competing PI firm in that geography can access this system — ever.</p>
+        </div>
+        <div class="excl-card">
+          <div class="excl-icon">🔢</div>
+          <h4>Hard Monthly Cap</h4>
+          <p>1–3 new PI firm clients per month across all tiers. Custom AI training on jurisdiction-specific protocols required for each firm.</p>
+        </div>
+        <div class="excl-card">
+          <div class="excl-icon">💰</div>
+          <h4>Charter Pricing Ending</h4>
+          <p>Tier 3 is projected to increase to $40K–$45K as case studies are built. Every month of delay is money left on the table.</p>
+        </div>
+      </div>
+      <a href="index.html#contact" class="btn btn-cta btn-lg fade-up d3">Check if Your Market is Available →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-intro">
+      <div class="section-label fade-up">Questions &amp; Answers</div>
+      <h2 class="fade-up d1">Everything Your Managing Partner<br>Needs to Know Before Committing</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item fade-up d1">
+        <button class="faq-q">How quickly will my firm start signing additional cases?<svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-body"><div class="faq-content">The $500K Pipeline Audit is delivered in Week 1, identifying every unsigned lead and total recoverable case value. Most firms see their first newly-signed cases from after-hours capture and lead reactivation within 7–14 days of going live. The 10-Case Guarantee gives you 90 days — but most firms hit that milestone in 45–60 days.</div></div>
+      </div>
+      <div class="faq-item fade-up d2">
+        <button class="faq-q">Does FirstCall AI handle jurisdiction-specific PI intake requirements?<svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-body"><div class="faq-content">Yes. Each AI intake agent is custom-trained on your jurisdiction's specific requirements — statute of limitations rules, comparative negligence standards, case type prioritization (MVA, slip/fall, medical malpractice, etc.), and your firm's internal intake criteria. This is why we cap at 1–3 firms per month — the training is firm-specific.</div></div>
+      </div>
+      <div class="faq-item fade-up d3">
+        <button class="faq-q">Is the AI medical record summarization accurate enough for legal use?<svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-body"><div class="faq-content">Our record summarization AI is built specifically for PI legal contexts — it identifies treatment dates, diagnosis codes, treating providers, gaps in treatment, and medically-supported causation language. Every summary includes source citations so your paralegals can verify specific claims in seconds. Firms report 69% higher likelihood of reaching policy limits using AI-supported demand letters.</div></div>
+      </div>
+      <div class="faq-item fade-up d4">
+        <button class="faq-q">What case management systems do you integrate with?<svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-body"><div class="faq-content">We integrate with Filevine, SmartAdvocate, CASEpeer, Clio, and most major PI case management platforms. Our team maps your current tech stack during onboarding and builds custom integration bridges. No rip-and-replace required.</div></div>
+      </div>
+      <div class="faq-item fade-up d5">
+        <button class="faq-q">What about attorney ethics rules and bar compliance?<svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-body"><div class="faq-content">All AI-generated communications are compliant with ABA Model Rules and state-specific bar requirements for attorney advertising and client communication. The AI intake agent is explicitly disclosed as AI, does not provide legal advice, and routes all case qualification decisions to licensed attorneys. We review all workflows against applicable state bar guidance before go-live.</div></div>
+      </div>
+      <div class="faq-item fade-up d6">
+        <button class="faq-q">What's the payment structure?<svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-body"><div class="faq-content">Three options: (A) Pay-in-full with 10% discount, (B) Two payments of 50% — at signing and month 3, or (C) Six monthly installments at full price. Setup and implementation included. No hidden fees. The 30-day refund guarantee means you can evaluate risk-free.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="final-cta">
+  <div class="container">
+    <div class="final-cta-inner">
+      <div class="section-label fade-up" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);color:rgba(255,255,255,0.82)">The Only Question Left</div>
+      <h2 class="fade-up d1">How Many More Cases Are You Willing to Lose Before You Start?</h2>
+      <p class="fade-up d2">Right now, 35% of people calling your firm are booking with your competitor. Your paralegals are spending 40–80 hours per case on records that AI processes in minutes. One medical malpractice case fee covers the entire investment 3.7× over. And if we don't deliver 10 signed cases, we work for free.</p>
+      <div class="final-ctas fade-up d3">
+        <a href="index.html#contact" class="btn btn-cta btn-lg">Book Your Free Strategy Call →</a>
+        <a href="#pricing" class="btn btn-white btn-lg">Review the Packages</a>
+      </div>
+      <div class="final-trust fade-up d4">
+        <span class="ft-item">30-day money-back guarantee</span>
+        <span class="ft-item">One firm per metro market</span>
+        <span class="ft-item">ABA/bar compliant</span>
+        <span class="ft-item">Jurisdiction-specific AI training</span>
+        <span class="ft-item">Done-for-you implementation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="index.html"><img src="assets/logo.png" alt="Seqora AI" style="height:80px;width:auto;filter:drop-shadow(0 0 6px rgba(255,255,255,0.5))"></a>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="medspa.html">Med Spa</a>
+        <a href="pi-law.html">PI Law</a>
+        <a href="dental.html">Dental</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <p class="footer-copy">© 2026 Seqora AI. All rights reserved.</p>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.07);margin-top:20px;padding-top:16px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap">
+      <a href="privacy-policy.html" style="font-size:0.8rem;color:rgba(255,255,255,0.35);transition:color 0.2s">Privacy Policy</a>
+      <a href="terms-of-service.html" style="font-size:0.8rem;color:rgba(255,255,255,0.35);transition:color 0.2s">Terms of Service</a>
+      <a href="hipaa-compliance.html" style="font-size:0.8rem;color:rgba(255,255,255,0.35);transition:color 0.2s">HIPAA Compliance</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up,.fade-left,.fade-right').forEach(el => observer.observe(el));
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 40); });
+const ham = document.getElementById('hamburger');
+const drawer = document.getElementById('navDrawer');
+ham.addEventListener('click', () => { ham.classList.toggle('open'); drawer.classList.toggle('open'); });
+document.querySelectorAll('.pkg-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const pkg = tab.dataset.pkg;
+    document.querySelectorAll('.pkg-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.package-display').forEach(d => d.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('pkg-' + pkg).classList.add('active');
+    document.querySelectorAll('#pkg-' + pkg + ' .fade-up').forEach(el => { el.classList.remove('visible'); setTimeout(() => el.classList.add('visible'), 50); });
+  });
+});
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const isOpen = q.classList.contains('open');
+    document.querySelectorAll('.faq-q').forEach(fq => { fq.classList.remove('open'); fq.nextElementSibling.classList.remove('open'); });
+    if (!isOpen) { q.classList.add('open'); q.nextElementSibling.classList.add('open'); }
+  });
+});
+function countUp(el) {
+  const target = parseInt(el.dataset.count);
+  const prefix = el.dataset.prefix || '';
+  const suffix = el.dataset.suffix || '';
+  let current = 0;
+  const step = target / (1800 / 16);
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    if (target >= 1000) { el.textContent = prefix + Math.round(current / 1000) + 'K' + (suffix.includes('+') ? '+' : ''); }
+    else { el.textContent = prefix + Math.round(current) + suffix; }
+    if (current >= target) clearInterval(timer);
+  }, 16);
+}
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(el => { if (el.isIntersecting && el.target.dataset.count && !el.target.dataset.counted) { el.target.dataset.counted = '1'; countUp(el.target); } });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
+const container = document.getElementById('particles');
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random() * 100 + '%';
+  p.style.animationDuration = (8 + Math.random() * 12) + 's';
+  p.style.animationDelay = (Math.random() * 10) + 's';
+  container.appendChild(p);
+}
+setTimeout(() => {
+  document.querySelectorAll('.fade-up,.fade-left,.fade-right').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight) el.classList.add('visible');
+  });
+}, 100);
+</script>
+</body>
+</html>

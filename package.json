@@ -1,0 +1,13 @@
+{
+  "name": "seqora-website",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "serve -l 3001",
+    "build": "echo 'Static site — no build needed'"
+  },
+  "devDependencies": {
+    "serve": "^14.2.0",
+    "sharp": "^0.34.5"
+  }
+}
